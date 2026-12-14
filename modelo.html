@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Modelo de painel de marketing</title>
+<style>
+:root{--cafe:#2B201A;--soft:#7a6c62;--ouro:#C9B08A;--bg:#F6F4F0;--card:#fff;--tint:#FAF8F5;--line:#F1EDE7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cafe);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Inter,Arial,sans-serif;font-size:15px;line-height:1.45}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 24px 48px;display:flex;flex-direction:column;gap:22px}
+h1{font-weight:300;letter-spacing:.14em;text-align:center;font-size:1.6rem;margin:6px 0 0}
+.upd{text-align:center;color:var(--soft);font-size:12px;margin:-14px 0 0}
+nav{position:sticky;top:10px;z-index:20;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 26px;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-radius:14px;padding:12px 20px;box-shadow:0 6px 18px rgba(43,32,26,.05)}
+nav a{color:var(--soft);text-decoration:none}
+nav a:hover{color:var(--cafe)}
+nav select{margin-left:auto;font:inherit;font-size:13px;border:0;background:var(--tint);border-radius:10px;padding:6px 10px;color:var(--cafe)}
+.card{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 1px 2px rgba(43,32,26,.04),0 8px 24px rgba(43,32,26,.05);min-width:0;scroll-margin-top:80px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;scroll-margin-top:80px}
+.kl{font-size:13px;color:var(--soft);margin:0 0 10px}
+.kv{font-size:2.1rem;line-height:1;margin:0;font-variant-numeric:tabular-nums}
+.ks{font-size:12px;color:var(--soft);margin:10px 0 0}
+.ks b{color:var(--cafe);font-weight:500}
+h2{font-weight:500;font-size:1.05rem;margin:0}
+.sub{font-size:12px;color:var(--soft);margin:4px 0 14px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.full{grid-column:1/-1}
+#mapa h2{text-align:center}
+.hub{display:flex;flex-direction:column;align-items:center;margin:28px 0 0;position:relative;z-index:1}
+.node{border-radius:999px;padding:8px 20px;background:#fff;box-shadow:0 2px 10px rgba(43,32,26,.07);font-size:15px}
+.node.dark{background:var(--cafe);color:#fff;text-decoration:none}
+.vline{width:1px;height:44px;background:var(--ouro);margin:6px 0}
+#mapa{position:relative}
+svg.links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+svg.links path{fill:none;stroke:var(--ouro);stroke-width:1}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px 16px;margin-top:36px;position:relative;z-index:1}
+.f{background:var(--tint);border-radius:14px}
+.f.open{grid-column:1/-1;background:#fff;box-shadow:0 8px 24px rgba(43,32,26,.07)}
+.fbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:16px;width:100%}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fn{font-weight:500}
+.fr,.more{font-size:12px;color:var(--soft)}
+.fp{font-size:13px;margin:0}
+.fp span{color:var(--soft)}
+.det{padding:0 16px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.det h3{font-size:13px;font-weight:500;color:var(--soft);margin:0 0 8px}
+ul.l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px}
+ul.l li.dn{color:var(--soft);text-decoration:line-through}
+.chip{font-size:11px;border-radius:999px;padding:3px 10px;white-space:nowrap;background:#F3F1EE;color:var(--soft)}
+.ok{background:#EFF6EE;color:#2f5a2c}.warn{background:#FBF1E4;color:#7a4e14}.bad{background:var(--cafe);color:#fff}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.mini div{background:var(--tint);border-radius:12px;padding:8px}
+.mini p{margin:0;font-size:11px;color:var(--soft)}
+.mini strong{display:block;font-weight:500;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:400;font-size:12px;color:#9a8d83;padding:6px 8px}
+td{padding:9px 8px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:first-child td{border-top:0}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw{overflow-x:auto}
+.fun button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(120px,36%) 1fr auto 14px;gap:10px;align-items:center;width:100%;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px}
+.fun button:hover{background:var(--tint)}
+.fun button[disabled]{cursor:default;font-weight:500;background:none}
+.bar{display:block;height:14px}.bar i{display:block;height:100%;border-radius:3px}
+.fd{margin:2px 0 8px 10px;background:var(--tint);border-radius:12px;padding:10px 12px;font-size:13px}
+.chart{position:relative}
+.chart text{fill:var(--soft);font-size:12px}
+.chart .vl{fill:var(--cafe);font-weight:500}
+.tip{position:absolute;pointer-events:none;background:#fff;box-shadow:0 4px 14px rgba(43,32,26,.12);border-radius:8px;padding:6px 8px;font-size:12px;white-space:pre-line;display:none}
+details{margin-top:12px}
+summary{cursor:pointer;font-size:13px;color:var(--soft)}
+.empty{color:var(--soft);font-size:13px}
+.foot{text-align:center;color:var(--soft);font-size:12px}
+#social{display:none;flex-direction:column;gap:22px}
+body.v-social .wrap>section:not(#social){display:none}
+body.v-social #social{display:flex}
+nav a.sm{background:var(--tint);color:var(--cafe);border-radius:999px;padding:4px 14px;cursor:pointer}
+nav a.sm.on,nav a.sm:hover{background:var(--cafe);color:#fff}
+.h2t{font-weight:300;letter-spacing:.14em;text-align:center;font-size:1.3rem;margin:4px 0 0}
+.canais{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.canal{background:var(--tint);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.canal .kv{font-size:1.6rem}
+.canal p{margin:0}
+.prod{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.prod details{background:var(--tint);border-radius:14px;padding:12px 14px;margin:0}
+.prod ul{margin:8px 0 0;padding-left:16px;font-size:13px}
+.filt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.filt button{font:inherit;font-size:12px;border:0;border-radius:999px;padding:4px 10px;background:#F3F1EE;color:#6b5d54;cursor:pointer}
+.filt button.on{background:var(--cafe);color:#fff}
+#social td a{color:var(--cafe)}
+.steps{margin:0;padding-left:18px;line-height:1.7}
+#sdr{display:none;flex-direction:column;gap:22px}
+body.v-sdr .wrap>section:not(#sdr){display:none}
+body.v-sdr #sdr{display:flex}
+.hb{display:grid;grid-template-columns:minmax(150px,34%) 1fr auto;gap:10px;align-items:center;font-size:13px;margin:6px 0}
+.hb .bar{height:18px}
+.sdr-ul{margin:0;padding-left:18px;line-height:1.7}
+</style>
+</head>
+<body><div style="background:#FBF1E4;color:#7a4e14;text-align:center;padding:10px 16px;font-size:13px">Modelo de visualização com nomes e números fictícios. Serve só para mostrar o formato do painel.</div>
+<div class="wrap">
+  <h1 id="topo">MARKETING DR. JOSÉ CURY</h1>
+  <p class="upd">Atualizado em <span id="gerado"></span> · versão de consulta</p>
+  <nav>
+    <a href="#topo">Início</a><a href="#indicadores">Indicadores</a><a href="#mapa">Mapa das frentes</a><a href="#funil">Funil de leads</a><a href="#cirurgias">Cirurgias</a><a href="#midia">Mídia paga</a><a href="#checklist">Checklist do Dr.</a><a class="sm" id="smbtn">Social media</a> <a class="sm" id="sdrbtn">Relatório SDR</a>
+    <select id="per" aria-label="Período">
+      <option value="dez">Dezembro (até 14/12)</option><option value="30d">Últimos 30 dias</option><option value="nov">Novembro</option><option value="out">Outubro</option>
+    </select>
+  </nav>
+
+  <section class="kpis" id="indicadores">
+    <div class="card"><p class="kl">Leads recebidos</p><p class="kv" data-k="leads"></p><p class="ks"><b data-k="desq"></b> desqualificados no período</p></div>
+    <div class="card"><p class="kl">Investimento em mídia</p><p class="kv" id="invest"></p><p class="ks">Meta + Google, sem o fee da agência</p></div>
+    <div class="card"><p class="kl">Consultas agendadas</p><p class="kv" data-k="consultas"></p><p class="ks">Vindas do tráfego: <b data-k="consultas_trafego"></b> · meta da SDR: <b data-k="meta_consultas"></b>/mês</p></div>
+    <div class="card"><p class="kl">Cirurgias fechadas</p><p class="kv" data-k="cir_fechadas"></p><p class="ks">Meta: <b>8</b>/mês · janeiro já tem <b>4</b> agendadas</p></div>
+  </section>
+
+  <section class="card" id="mapa">
+    <h2>Mapa do ecossistema</h2>
+    <div class="hub"><a class="node dark" href="#checklist"><b>Diretor(a)</b></a><div class="vline"></div><div class="node" id="bia"><b>Head de marketing</b></div></div>
+    <div class="map" id="map"></div>
+  </section>
+
+  <section class="row">
+    <div class="card" id="funil"><h2>Funil de leads</h2><p class="sub">Etapas do Kommo (funil Atendimento, leads ativos), foto de 14/12 às 14h20. Clique em uma etapa para ver as origens.</p><div class="fun" id="fun"></div></div>
+    <div class="card" id="cirurgias"><h2>Cirurgias por mês</h2><p class="sub">Vieram de indicação ou do orgânico.</p><div class="chart" id="cir"></div></div>
+  </section>
+
+  <section class="card" id="midia">
+    <h2>Mídia paga por canal</h2><p class="sub">Período escolhido. Período escolhido.</p>
+    <div class="tw"><table><thead><tr><th>Canal</th><th class="num">Investimento</th><th class="num">Resultados</th><th class="num">Custo por resultado</th></tr></thead>
+    <tbody><tr><td>Meta Ads</td><td class="num" data-k="invest_meta" data-f="brl"></td><td class="num" data-k="res_meta"></td><td class="num" data-k="cpr_meta" data-f="brl"></td></tr>
+    <tr><td>Google Ads</td><td class="num" data-k="invest_google" data-f="brl"></td><td class="num" data-k="res_google"></td><td class="num" data-k="cpr_google" data-f="brl"></td></tr></tbody></table></div>
+    <h3 class="sub" style="margin-top:18px;font-size:13px">Custo por resultado em detalhe · novembro (relatório v2 do tráfego)</h3>
+    <div class="tw"><table><thead><tr><th>Tipo de contato</th><th class="num">Contatos</th><th class="num">Custo por contato</th></tr></thead><tbody><tr><td>Tipo de contato A</td><td class="num">530</td><td class="num">R$ 160,45</td></tr><tr><td>Tipo de contato B</td><td class="num">499</td><td class="num">R$ 152,82</td></tr><tr><td>Tipo de contato C</td><td class="num">263</td><td class="num">R$ 210,07</td></tr><tr><td>Tipo de contato D</td><td class="num">275</td><td class="num">R$ 276,91</td></tr><tr><td>Tipo de contato E</td><td class="num">217</td><td class="num">R$ 252,16</td></tr></tbody></table></div>
+    <p class="sub" style="margin-top:14px">Instagram: <span data-k="seg_dr" data-f="short"></span> seguidores no perfil do Dr. e <span data-k="seg_clinica" data-f="short"></span> no da clínica. Blog: <span data-k="blog_views"></span> visualizações por dia. Auditoria do site: nota <span data-k="seo_nota"></span>.</p>
+  </section>
+
+  <section class="card" id="checklist">
+    <h2>Checklist do Dr.</h2><p class="sub">Em ordem de entrega. Os itens feitos ficam no arquivo, logo abaixo.</p>
+    <div class="tw"><table><thead><tr><th>Solicitado em</th><th>Item</th><th>Responsável</th><th>Status</th><th>Entrega</th></tr></thead><tbody id="chk"></tbody></table></div>
+    <details><summary>Arquivo · itens feitos (<span id="arqn"></span>)</summary><ul class="l" id="arq" style="margin-top:8px"></ul></details>
+  </section>
+  
+  <section id="social">
+    <div><h2 class="h2t">SOCIAL MEDIA</h2><p class="sub" style="text-align:center">Levantamento de exemplo</p></div>
+    <div class="kpis">
+      <div class="card"><p class="kl">Posts publicados desde 10/11</p><p class="kv" id="so-posts"></p><p class="ks">em 6 canais, TikTok incluído</p></div>
+      <div class="card"><p class="kl">Instagram</p><p class="kv" id="so-ig"></p><p class="ks">posts nos dois perfis · <b id="so-col"></b> em collab</p></div>
+      <div class="card"><p class="kl">Seguidores no Instagram</p><p class="kv" id="so-seg"></p><p class="ks">perfil principal + perfil da empresa (foto de 09/12)</p></div>
+      <div class="card"><p class="kl">Conteúdos no forno</p><p class="kv" id="so-prod"></p><p class="ks"><b id="so-pr"></b> prontos para postar</p></div>
+    </div>
+    <div class="card"><h2>Canais</h2><p class="sub">Posts desde 10/11, ritmo de hoje e o ritmo combinado para cada canal.</p><div class="canais" id="so-canais"></div></div>
+    <div class="card"><h2>Posts por semana</h2><p class="sub">Todos os canais somados, semana começando na segunda. Passe o mouse para ver os canais.</p><div class="chart" id="so-sem"></div></div>
+    <div class="card"><h2>Calendário · 12 a 31/12</h2><p class="sub">Instagram às 20h. Dr. às segundas, quartas e sextas, clínica às terças, quintas e sábados. LinkedIn do Dr. às terças e quintas, 8h, e da empresa às segundas, 10h. Todo Reels do Dr. vai também para Shorts e TikTok. Stories todo dia.</p>
+      <div class="tw"><table><thead><tr><th>Dia</th><th>Instagram</th><th>LinkedIn</th><th>Shorts + TikTok</th><th>Material</th></tr></thead><tbody id="so-cal"></tbody></table></div></div>
+    <div class="card"><h2>Produção de conteúdo</h2><p class="sub">Clique para ver os títulos. Os de antes e depois ficam parados até a checagem do CFM e a aprovação do Dr.</p><div class="prod" id="so-prd"></div></div>
+    <div class="card"><h2>Tudo o que foi postado</h2><p class="sub">Datas e horários de Brasília. Collab = sai nos perfis do Dr. e da clínica.</p><div class="filt" id="so-filt"></div>
+      <div class="tw"><table><thead><tr><th>Data</th><th>Canal</th><th>Formato</th><th>Título</th><th>Link</th></tr></thead><tbody id="so-lst"></tbody></table></div></div>
+    <div class="card"><h2>Próximos passos</h2><ul class="steps"><li>Próximo passo de exemplo 1.</li><li>Próximo passo de exemplo 2.</li><li>Próximo passo de exemplo 3.</li><li>Próximo passo de exemplo 4.</li></ul></div>
+  </section>
+  <section id="sdr">
+    <div><h2 class="h2t">RELATÓRIO DA SDR</h2><p class="sub" style="text-align:center" id="sdr-sub">Atendimento no WhatsApp do Kommo desde 01/12</p></div>
+    <div class="kpis">
+      <div class="card"><p class="kl">Tempo de resposta em horário comercial</p><p class="kv" id="sdr-biz"></p><p class="ks">mediana · seg a sex, 9h às 18h · <b id="sdr-15"></b> respondidas em até 15 min</p></div>
+      <div class="card"><p class="kl">Tempo de resposta à noite, dias úteis</p><p class="kv" id="sdr-noite"></p><p class="ks">mediana · das 23h às 7h o relógio para · <b id="sdr-n60"></b> respondidas em até 1 h</p></div>
+      <div class="card"><p class="kl">Tempo de resposta no fim de semana</p><p class="kv" id="sdr-fds"></p><p class="ks">mediana · sábado e domingo, sem contar das 23h às 7h · <b id="sdr-nfds"></b> mensagens</p></div>
+      <div class="card"><p class="kl">Primeira resposta a um lead novo</p><p class="kv" id="sdr-first"></p><p class="ks">mediana · sem contar das 23h às 7h</p></div>
+      <div class="card"><p class="kl">Leads esperando resposta</p><p class="kv" id="sdr-pend"></p><p class="ks">última mensagem da paciente, sem contar o stand by · <b id="sdr-pend24"></b> há mais de 24h</p></div>
+    </div>
+    <div class="row">
+      <div class="card"><h2>Quanto tempo a paciente espera</h2><p class="sub">Cada mensagem da paciente até a resposta seguinte da clínica, sem contar das 23h às 7h. Respostas automáticas ficam de fora.</p><div id="sdr-fx"></div></div>
+      <div class="card"><h2>Qualidade das conversas</h2><p class="sub" id="sdr-qsub"></p><div id="sdr-cr"></div></div>
+    </div>
+    <div class="card"><h2>Por etapa do funil</h2><p class="sub">Conversas dos leads ativos lidas no Kommo. Roteiro com 7 passos.</p>
+      <div class="tw"><table><thead><tr><th>Etapa</th><th class="num">Conversas lidas</th><th class="num">Roteiro (média)</th><th class="num">Chegaram ao valor</th><th class="num">Paradas há 2+ dias</th><th class="num">Sem nenhuma mensagem</th></tr></thead><tbody id="sdr-et"></tbody></table></div></div>
+    <div class="card"><h2>Dia a dia</h2><p class="sub">Mensagens no WhatsApp do Kommo, pelo dia em que a paciente escreveu. Mediana sem contar das 23h às 7h. Sábado e domingo ficam sem cobertura.</p>
+      <div class="tw"><table><thead><tr><th>Dia</th><th class="num">Recebidas</th><th class="num">Enviadas</th><th class="num">Respostas</th><th class="num">Mediana</th><th class="num">Em até 15 min</th></tr></thead><tbody id="sdr-dias"></tbody></table></div></div>
+    <div class="card"><h2>Fins de semana</h2><p class="sub">Quem escreveu no sábado ou no domingo e quando a clínica respondeu. Sem nomes nesta versão.</p>
+      <div class="tw"><table><thead><tr><th>Dia</th><th class="num">Entraram</th><th class="num">Até 12h</th><th class="num">12h às 18h</th><th class="num">Depois das 18h</th><th class="num">Respondidas no fim de semana</th><th>Respondidas na segunda</th><th class="num">Sem resposta</th><th class="num">Agendaram</th></tr></thead><tbody id="sdr-fds"></tbody></table></div></div>
+    <div class="row">
+      <div class="card"><h2>O que está funcionando</h2><ul class="sdr-ul" id="sdr-bom"></ul></div>
+      <div class="card"><h2>Pontos de atenção</h2><ul class="sdr-ul" id="sdr-atencao"></ul></div>
+    </div>
+    <div class="card"><h2>Próximos passos sugeridos</h2><ul class="sdr-ul" id="sdr-passos"></ul>
+      <p class="sub" style="margin-top:12px">Como é calculado: eventos de mensagem do Kommo e a leitura das conversas de cada lead. O Kommo tem um login só, então tudo o que sai do WhatsApp da clínica conta como SDR. Das 23h às 7h a SDR dorme, então esse tempo não conta: uma mensagem que chega à 1h começa a contar às 7h.</p></div>
+  </section>
+  <p class="foot">Modelo com dados fictícios · nenhum número é real</p>
+</div>
+<script>
+const D = {"sdr": {"resumo": [{"id": "mediana_biz", "valor": 2, "texto": null}, {"id": "pct15_biz", "valor": 55, "texto": null}, {"id": "mediana_noite", "valor": 108, "texto": null}, {"id": "n_noite", "valor": 153, "texto": null}, {"id": "p60_noite", "valor": 48, "texto": null}, {"id": "mediana_fds", "valor": 636, "texto": null}, {"id": "n_fds", "valor": 32, "texto": null}, {"id": "mediana_fora", "valor": 158, "texto": null}, {"id": "n_fora", "valor": 175, "texto": null}, {"id": "mediana_primeira", "valor": 103, "texto": null}, {"id": "pend", "valor": 3, "texto": null}, {"id": "pend24", "valor": 1, "texto": null}, {"id": "n_resp", "valor": 1288, "texto": null}, {"id": "atualizado", "valor": null, "texto": "dd/mm às hh"}, {"id": "regra", "valor": null, "texto": "Observação de exemplo sobre o atendimento."}], "faixas": [{"faixa": "Até 5 min", "respostas": 1046}, {"faixa": "5 a 15 min", "respostas": 141}, {"faixa": "15 min a 1 h", "respostas": 77}, {"faixa": "1 a 4 h", "respostas": 123}, {"faixa": "4 a 24 h", "respostas": 172}, {"faixa": "Mais de 24 h", "respostas": 47}], "dias": [{"data": "2026-12-01", "recebidas": 253, "enviadas": 670, "respostas": 91, "mediana_min": 4, "pct_15": 57}, {"data": "2026-12-02", "recebidas": 188, "enviadas": 379, "respostas": 133, "mediana_min": 10, "pct_15": 43}, {"data": "2026-12-03", "recebidas": 98, "enviadas": 327, "respostas": 67, "mediana_min": 2, "pct_15": 28}, {"data": "2026-12-04", "recebidas": 98, "enviadas": 133, "respostas": 49, "mediana_min": 7, "pct_15": 60}, {"data": "2026-12-05", "recebidas": 17, "enviadas": 6, "respostas": 12, "mediana_min": 1005, "pct_15": 43}, {"data": "2026-12-06", "recebidas": 31, "enviadas": 1, "respostas": 18, "mediana_min": 402, "pct_15": 63}, {"data": "2026-12-07", "recebidas": 387, "enviadas": 476, "respostas": 287, "mediana_min": 2, "pct_15": 73}, {"data": "2026-12-08", "recebidas": 212, "enviadas": 547, "respostas": 268, "mediana_min": 3, "pct_15": 29}, {"data": "2026-12-09", "recebidas": 410, "enviadas": 705, "respostas": 254, "mediana_min": 2, "pct_15": 64}, {"data": "2026-12-10", "recebidas": 235, "enviadas": 443, "respostas": 120, "mediana_min": 5, "pct_15": 54}, {"data": "2026-12-11", "recebidas": 200, "enviadas": 502, "respostas": 58, "mediana_min": 4, "pct_15": 93}, {"data": "2026-12-12", "recebidas": 24, "enviadas": 5, "respostas": 10, "mediana_min": 1461, "pct_15": 64}, {"data": "2026-12-13", "recebidas": 7, "enviadas": 2, "respostas": 9, "mediana_min": 240, "pct_15": 27}, {"data": "2026-12-14", "recebidas": 141, "enviadas": 355, "respostas": 126, "mediana_min": 2, "pct_15": 83}], "notas": [{"tipo": "bom", "texto": "Observação de exemplo sobre o atendimento."}, {"tipo": "bom", "texto": "Observação de exemplo sobre o atendimento."}, {"tipo": "bom", "texto": "Observação de exemplo sobre o atendimento."}, {"tipo": "bom", "texto": "Observação de exemplo sobre o atendimento."}, {"tipo": "atencao", "texto": "Observação de exemplo sobre o atendimento."}, {"tipo": "atencao", "texto": "Observação de exemplo sobre o atendimento."}, {"tipo": "atencao", "texto": "Observação de exemplo sobre o atendimento."}, {"tipo": "atencao", "texto": "Observação de exemplo sobre o atendimento."}, {"tipo": "atencao", "texto": "Observação de exemplo sobre o atendimento."}, {"tipo": "atencao", "texto": "Observação de exemplo sobre o atendimento."}, {"tipo": "passos", "texto": "Observação de exemplo sobre o atendimento."}, {"tipo": "passos", "texto": "Observação de exemplo sobre o atendimento."}, {"tipo": "passos", "texto": "Observação de exemplo sobre o atendimento."}, {"tipo": "passos", "texto": "Observação de exemplo sobre o atendimento."}, {"tipo": "passos", "texto": "Observação de exemplo sobre o atendimento."}, {"tipo": "passos", "texto": "Observação de exemplo sobre o atendimento."}, {"tipo": "passos", "texto": "Observação de exemplo sobre o atendimento."}], "qual": {"n": 48, "sem": 14, "crit": [["Se apresenta", 90], ["Pergunta o procedimento", 55], ["Explica como é a consulta", 37], ["Fala da formação do Dr.", 75], ["Informa o valor", 90], ["Oferece datas", 55], ["Pergunta presencial ou online", 73], ["Fala de forma de pagamento", 65], ["Retoma quem parou de responder", 68]]}, "etapas": [{"etapa": "Consulta agendada", "n": 1, "nota": "7,0/7", "valor": 1, "paradas": 0, "sem": 0}, {"etapa": "Quente", "n": 17, "nota": "5,7/7", "valor": 16, "paradas": 7, "sem": 1}, {"etapa": "Morno", "n": 11, "nota": "4,3/7", "valor": 8, "paradas": 17, "sem": 0}, {"etapa": "Stand by", "n": 45, "nota": "5,8/7", "valor": 23, "paradas": 0, "sem": 9}, {"etapa": "Frio (amostra)", "n": 24, "nota": "2,4/7", "valor": 1, "paradas": 8, "sem": 8}], "fds": [{"data": "2026-12-05", "n": 21, "resp_dia": 3, "sem": 1, "manha": 5, "tarde": 2, "noite": 7, "seg_de": "08:37", "seg_ate": "08:50", "agendou": 0}, {"data": "2026-12-06", "n": 10, "resp_dia": 0, "sem": 1, "manha": 3, "tarde": 3, "noite": 4, "seg_de": "08:24", "seg_ate": "09:03", "agendou": 0}, {"data": "2026-12-12", "n": 8, "resp_dia": 2, "sem": 1, "manha": 7, "tarde": 7, "noite": 2, "seg_de": "08:25", "seg_ate": "08:39", "agendou": 0}, {"data": "2026-12-13", "n": 12, "resp_dia": 0, "sem": 0, "manha": 5, "tarde": 3, "noite": 8, "seg_de": "08:39", "seg_ate": "09:02", "agendou": 1}]}, "social": {"posts": [{"data": "2026-12-10", "hora": "20:00", "canal": "Instagram clínica", "formato": "Carrossel", "titulo": "Título do post de exemplo 1", "collab": false, "link": "#"}, {"data": "2026-12-09", "hora": "20:00", "canal": "Instagram perfil principal + perfil da empresa", "formato": "Carrossel", "titulo": "Título do post de exemplo 2", "collab": true, "link": "#"}, {"data": "2026-12-08", "hora": "20:00", "canal": "Instagram clínica", "formato": "Reels", "titulo": "Título do post de exemplo 3", "collab": false, "link": "#"}, {"data": "2026-12-08", "hora": "12:08", "canal": "YouTube", "formato": "Shorts", "titulo": "Título do post de exemplo 4", "collab": false, "link": "#"}, {"data": "2026-12-07", "hora": "20:00", "canal": "Instagram perfil principal + perfil da empresa", "formato": "Carrossel", "titulo": "Título do post de exemplo 5", "collab": true, "link": "#"}, {"data": "2026-12-07", "hora": "20:00", "canal": "LinkedIn empresa", "formato": "Post", "titulo": "Título do post de exemplo 6", "collab": false, "link": "#"}, {"data": "2026-12-04", "hora": "18:30", "canal": "Instagram Dr.", "formato": "Reels", "titulo": "Título do post de exemplo 7", "collab": false, "link": "#"}, {"data": "2026-12-03", "hora": "20:00", "canal": "Instagram Dr.", "formato": "Carrossel", "titulo": "Título do post de exemplo 8", "collab": false, "link": "#"}, {"data": "2026-12-03", "hora": "20:31", "canal": "YouTube", "formato": "Shorts", "titulo": "Título do post de exemplo 9", "collab": false, "link": "#"}, {"data": "2026-12-02", "hora": "20:51", "canal": "Instagram clínica", "formato": "Carrossel", "titulo": "Título do post de exemplo 10", "collab": false, "link": "#"}, {"data": "2026-12-02", "hora": "17:47", "canal": "Instagram perfil principal + perfil da empresa", "formato": "Reels", "titulo": "Título do post de exemplo 11", "collab": true, "link": "#"}, {"data": "2026-12-01", "hora": "08:49", "canal": "Instagram perfil principal + perfil da empresa", "formato": "Reels", "titulo": "Título do post de exemplo 12", "collab": true, "link": "#"}, {"data": "2026-12-01", "hora": "19:00", "canal": "YouTube", "formato": "Shorts", "titulo": "Título do post de exemplo 13", "collab": false, "link": "#"}, {"data": "2026-11-30", "hora": "10:00", "canal": "LinkedIn empresa", "formato": "Post", "titulo": "Título do post de exemplo 14", "collab": false, "link": "#"}, {"data": "2026-11-30", "hora": "13:01", "canal": "YouTube", "formato": "Shorts", "titulo": "Título do post de exemplo 15", "collab": false, "link": "#"}, {"data": "2026-11-26", "hora": "18:55", "canal": "LinkedIn empresa", "formato": "Post", "titulo": "Título do post de exemplo 16", "collab": false, "link": "#"}, {"data": "2026-11-25", "hora": "20:00", "canal": "Instagram Dr.", "formato": "Carrossel", "titulo": "Título do post de exemplo 17", "collab": false, "link": "#"}, {"data": "2026-11-24", "hora": "20:00", "canal": "Instagram clínica", "formato": "Reels", "titulo": "Título do post de exemplo 18", "collab": false, "link": "#"}, {"data": "2026-11-23", "hora": "18:00", "canal": "Instagram Dr.", "formato": "Reels", "titulo": "Título do post de exemplo 19", "collab": false, "link": "#"}, {"data": "2026-11-23", "hora": "10:00", "canal": "LinkedIn empresa", "formato": "Post", "titulo": "Título do post de exemplo 20", "collab": false, "link": "#"}, {"data": "2026-11-20", "hora": "20:00", "canal": "Instagram perfil principal + perfil da empresa", "formato": "Reels", "titulo": "Título do post de exemplo 21", "collab": true, "link": "#"}, {"data": "2026-11-18", "hora": "18:40", "canal": "Instagram perfil principal + perfil da empresa", "formato": "Carrossel", "titulo": "Título do post de exemplo 22", "collab": true, "link": "#"}, {"data": "2026-11-17", "hora": "18:00", "canal": "Instagram Dr.", "formato": "Reels", "titulo": "Título do post de exemplo 23", "collab": false, "link": "#"}, {"data": "2026-11-17", "hora": "18:00", "canal": "Instagram clínica", "formato": "Reels", "titulo": "Título do post de exemplo 24", "collab": false, "link": "#"}, {"data": "2026-11-16", "hora": "10:00", "canal": "LinkedIn empresa", "formato": "Post", "titulo": "Título do post de exemplo 25", "collab": false, "link": "#"}, {"data": "2026-11-15", "hora": "08:00", "canal": "Instagram perfil principal + perfil da empresa", "formato": "Reels", "titulo": "Título do post de exemplo 26", "collab": true, "link": "#"}, {"data": "2026-11-12", "hora": "18:00", "canal": "Instagram Dr.", "formato": "Carrossel", "titulo": "Título do post de exemplo 27", "collab": false, "link": "#"}, {"data": "2026-11-12", "hora": "18:00", "canal": "Instagram clínica", "formato": "Reels", "titulo": "Título do post de exemplo 28", "collab": false, "link": "#"}, {"data": "2026-11-10", "hora": "19:46", "canal": "Instagram perfil principal + perfil da empresa", "formato": "Reels", "titulo": "Título do post de exemplo 29", "collab": true, "link": "#"}, {"data": "2026-12-11", "hora": "13:09", "canal": "TikTok", "formato": "Vídeo", "titulo": "Título do post de exemplo 30", "collab": false, "link": "#"}, {"data": "2026-12-10", "hora": "11:42", "canal": "TikTok", "formato": "Carrossel", "titulo": "Título do post de exemplo 31", "collab": false, "link": "#"}, {"data": "2026-12-09", "hora": "11:45", "canal": "TikTok", "formato": "Vídeo", "titulo": "Título do post de exemplo 32", "collab": false, "link": "#"}, {"data": "2026-12-08", "hora": "20:27", "canal": "TikTok", "formato": "Vídeo", "titulo": "Título do post de exemplo 33", "collab": false, "link": "#"}, {"data": "2026-12-08", "hora": "12:07", "canal": "TikTok", "formato": "Vídeo", "titulo": "Título do post de exemplo 34", "collab": false, "link": "#"}, {"data": "2026-12-06", "hora": "19:39", "canal": "TikTok", "formato": "Vídeo", "titulo": "Título do post de exemplo 35", "collab": false, "link": "#"}, {"data": "2026-12-03", "hora": "19:30", "canal": "TikTok", "formato": "Vídeo", "titulo": "Título do post de exemplo 36", "collab": false, "link": "#"}, {"data": "2026-12-01", "hora": "22:18", "canal": "TikTok", "formato": "Carrossel", "titulo": "Título do post de exemplo 37", "collab": false, "link": "#"}, {"data": "2026-11-27", "hora": "19:09", "canal": "TikTok", "formato": "Vídeo", "titulo": "Título do post de exemplo 38", "collab": false, "link": "#"}, {"data": "2026-11-26", "hora": "10:58", "canal": "TikTok", "formato": "Carrossel", "titulo": "Título do post de exemplo 39", "collab": false, "link": "#"}, {"data": "2026-11-19", "hora": "17:23", "canal": "TikTok", "formato": "Vídeo", "titulo": "Título do post de exemplo 40", "collab": false, "link": "#"}], "canais": [{"canal": "Instagram Dr.", "posts": 8, "detalhe": "detalhe de exemplo 1", "ritmo": "~3 por semana", "meta": "3 por semana + stories diários", "ultimo": "2026-12-09", "papel": "Papel do canal no plano de conteúdo.", "status": "Ok"}, {"canal": "Instagram clínica", "posts": 4, "detalhe": "detalhe de exemplo 2", "ritmo": "~1,5 próprio por semana", "meta": "3 por semana + collabs + stories diários", "ultimo": "2026-12-10", "papel": "Papel do canal no plano de conteúdo.", "status": "Atenção"}, {"canal": "LinkedIn empresa", "posts": 4, "detalhe": "detalhe de exemplo 3", "ritmo": "~1 por semana", "meta": "1 por semana", "ultimo": "2026-12-07", "papel": "Papel do canal no plano de conteúdo.", "status": "Ok"}, {"canal": "LinkedIn Dr.", "posts": 0, "detalhe": "detalhe de exemplo 4", "ritmo": "parado", "meta": "2 por semana", "ultimo": "2026-10-26", "papel": "Papel do canal no plano de conteúdo.", "status": "Crítico"}, {"canal": "YouTube", "posts": 5, "detalhe": "detalhe de exemplo 5", "ritmo": "Shorts desde 30/11", "meta": "Ritmo de exemplo", "ultimo": "2026-12-08", "papel": "Papel do canal no plano de conteúdo.", "status": "Atenção"}, {"canal": "TikTok", "posts": 7, "detalhe": "detalhe de exemplo 6", "ritmo": "~3 por semana em dezembro", "meta": "3 por semana", "ultimo": "2026-12-11", "papel": "Papel do canal no plano de conteúdo.", "status": "Atenção"}], "cal": [{"data": "2026-12-12", "instagram": "Post de exemplo 1", "linkedin": "Post de exemplo 1", "shorts_tiktok": "Vídeo de exemplo 1", "material": "Pronto"}, {"data": "2026-12-14", "instagram": "Post de exemplo 2", "linkedin": "Post de exemplo 2", "shorts_tiktok": "Vídeo de exemplo 2", "material": "Pronto"}, {"data": "2026-12-15", "instagram": "Post de exemplo 3", "linkedin": "Post de exemplo 3", "shorts_tiktok": "Vídeo de exemplo 3", "material": "Para gravar"}, {"data": "2026-12-16", "instagram": "Post de exemplo 4", "linkedin": "Post de exemplo 4", "shorts_tiktok": "Vídeo de exemplo 4", "material": "Em produção"}, {"data": "2026-12-17", "instagram": "Post de exemplo 5", "linkedin": "Post de exemplo 5", "shorts_tiktok": "Vídeo de exemplo 5", "material": "Pronto"}, {"data": "2026-12-18", "instagram": "Post de exemplo 6", "linkedin": "Post de exemplo 6", "shorts_tiktok": "Vídeo de exemplo 6", "material": "Para gravar"}, {"data": "2026-12-19", "instagram": "Post de exemplo 7", "linkedin": "Post de exemplo 7", "shorts_tiktok": "Vídeo de exemplo 7", "material": "Para gravar"}, {"data": "2026-12-21", "instagram": "Post de exemplo 8", "linkedin": "Post de exemplo 8", "shorts_tiktok": "Vídeo de exemplo 8", "material": "Pronto"}, {"data": "2026-12-22", "instagram": "Post de exemplo 9", "linkedin": "Post de exemplo 9", "shorts_tiktok": "Vídeo de exemplo 9", "material": "Para gravar"}, {"data": "2026-12-23", "instagram": "Post de exemplo 10", "linkedin": "Post de exemplo 10", "shorts_tiktok": "Vídeo de exemplo 10", "material": "Em produção"}, {"data": "2026-12-24", "instagram": "Post de exemplo 11", "linkedin": "Post de exemplo 11", "shorts_tiktok": "Vídeo de exemplo 11", "material": "Para gravar"}, {"data": "2026-12-26", "instagram": "Post de exemplo 12", "linkedin": "Post de exemplo 12", "shorts_tiktok": "Vídeo de exemplo 12", "material": "Pronto"}, {"data": "2026-12-28", "instagram": "Post de exemplo 13", "linkedin": "Post de exemplo 13", "shorts_tiktok": "Vídeo de exemplo 13", "material": "Para gravar"}, {"data": "2026-12-29", "instagram": "Post de exemplo 14", "linkedin": "Post de exemplo 14", "shorts_tiktok": "Vídeo de exemplo 14", "material": "Em produção"}, {"data": "2026-12-30", "instagram": "Post de exemplo 15", "linkedin": "Post de exemplo 15", "shorts_tiktok": "Vídeo de exemplo 15", "material": "Para gravar"}, {"data": "2026-12-31", "instagram": "Post de exemplo 16", "linkedin": "Post de exemplo 16", "shorts_tiktok": "Vídeo de exemplo 16", "material": "Em produção"}], "prod": [{"etapa": "Prontos para postar", "n": 7, "itens": "Conteúdo de exemplo 1 | Conteúdo de exemplo 2 | Conteúdo de exemplo 3 | Conteúdo de exemplo 4 | Conteúdo de exemplo 5"}, {"etapa": "Em edição", "n": 11, "itens": "Conteúdo de exemplo 1 | Conteúdo de exemplo 2 | Conteúdo de exemplo 3 | Conteúdo de exemplo 4 | Conteúdo de exemplo 5 | Conteúdo de exemplo 6 | Conteúdo de exemplo 7 | Conteúdo de exemplo 8 | Conteúdo de exemplo 9 | Conteúdo de exemplo 10 | Conteúdo de exemplo 11 | Conteúdo de exemplo 12 | Conteúdo de exemplo 13"}, {"etapa": "Artigos para o LinkedIn do Dr.", "n": 3, "itens": "Conteúdo de exemplo 1 | Conteúdo de exemplo 2 | Conteúdo de exemplo 3 | Conteúdo de exemplo 4"}, {"etapa": "Para gravar ou criar", "n": 4, "itens": "Conteúdo de exemplo 1 | Conteúdo de exemplo 2 | Conteúdo de exemplo 3 | Conteúdo de exemplo 4"}, {"etapa": "Bloqueados (antes e depois, CFM)", "n": 5, "itens": "Conteúdo de exemplo 1 | Conteúdo de exemplo 2 | Conteúdo de exemplo 3 | Conteúdo de exemplo 4 | Conteúdo de exemplo 5"}]}, "kpis": [{"id": "leads", "periodo": "30d", "valor": 1526}, {"id": "novos", "periodo": "30d", "valor": 183}, {"id": "atend", "periodo": "30d", "valor": 162}, {"id": "desq", "periodo": "30d", "valor": 1325}, {"id": "conv", "periodo": "30d", "valor": 0}, {"id": "invest_meta", "periodo": "30d", "valor": 19271.44}, {"id": "res_meta", "periodo": "30d", "valor": 1355}, {"id": "cpr_meta", "periodo": "30d", "valor": 22.59}, {"id": "invest_google", "periodo": "30d", "valor": 7353.47}, {"id": "res_google", "periodo": "30d", "valor": 47}, {"id": "cpr_google", "periodo": "30d", "valor": 275.18}, {"id": "consultas", "periodo": "30d", "valor": 10}, {"id": "consultas_trafego", "periodo": "30d", "valor": 0}, {"id": "leads", "periodo": "dez", "valor": 368}, {"id": "novos", "periodo": "dez", "valor": 84}, {"id": "atend", "periodo": "dez", "valor": 129}, {"id": "desq", "periodo": "dez", "valor": 118}, {"id": "conv", "periodo": "dez", "valor": 0}, {"id": "invest_meta", "periodo": "dez", "valor": 13230.54}, {"id": "res_meta", "periodo": "dez", "valor": 275}, {"id": "cpr_meta", "periodo": "dez", "valor": 49.23}, {"id": "invest_google", "periodo": "dez", "valor": 2806.63}, {"id": "res_google", "periodo": "dez", "valor": 13}, {"id": "cpr_google", "periodo": "dez", "valor": 214.2}, {"id": "consultas", "periodo": "dez", "valor": 3}, {"id": "consultas_trafego", "periodo": "dez", "valor": 0}, {"id": "leads", "periodo": "nov", "valor": 1917}, {"id": "novos", "periodo": "nov", "valor": 70}, {"id": "atend", "periodo": "nov", "valor": 5}, {"id": "desq", "periodo": "nov", "valor": 1718}, {"id": "conv", "periodo": "nov", "valor": 0}, {"id": "invest_meta", "periodo": "nov", "valor": 31641.41}, {"id": "res_meta", "periodo": "nov", "valor": 2847}, {"id": "cpr_meta", "periodo": "nov", "valor": 8.05}, {"id": "invest_google", "periodo": "nov", "valor": 8261.95}, {"id": "res_google", "periodo": "nov", "valor": 52}, {"id": "cpr_google", "periodo": "nov", "valor": 151.22}, {"id": "consultas", "periodo": "nov", "valor": 6}, {"id": "consultas_trafego", "periodo": "nov", "valor": 0}, {"id": "leads", "periodo": "out", "valor": null}, {"id": "novos", "periodo": "out", "valor": null}, {"id": "atend", "periodo": "out", "valor": null}, {"id": "desq", "periodo": "out", "valor": null}, {"id": "conv", "periodo": "out", "valor": null}, {"id": "invest_meta", "periodo": "out", "valor": 22867.14}, {"id": "res_meta", "periodo": "out", "valor": 393}, {"id": "cpr_meta", "periodo": "out", "valor": 43.46}, {"id": "invest_google", "periodo": "out", "valor": 6265.07}, {"id": "res_google", "periodo": "out", "valor": 11}, {"id": "cpr_google", "periodo": "out", "valor": 579.59}, {"id": "consultas", "periodo": "out", "valor": 4}, {"id": "consultas_trafego", "periodo": "out", "valor": 0}, {"id": "meta_consultas", "periodo": "atual", "valor": 36}, {"id": "seg_dr", "periodo": "atual", "valor": 180422}, {"id": "seg_clinica", "periodo": "atual", "valor": 270521}, {"id": "blog_views", "periodo": "atual", "valor": 521}, {"id": "seo_nota", "periodo": "atual", "valor": 113}, {"id": "kommo_entrada", "periodo": "atual", "valor": 2}, {"id": "kommo_frio", "periodo": "atual", "valor": 101}, {"id": "kommo_morno", "periodo": "atual", "valor": 11}, {"id": "kommo_quente", "periodo": "atual", "valor": 34}, {"id": "kommo_agendada", "periodo": "atual", "valor": 2}, {"id": "kommo_standby", "periodo": "atual", "valor": 32}, {"id": "kommo_realizada", "periodo": "atual", "valor": 0}, {"id": "kommo_cir_nao", "periodo": "atual", "valor": 0}, {"id": "kommo_cir_fechada", "periodo": "atual", "valor": 0}, {"id": "kommo_desq", "periodo": "atual", "valor": 942}, {"id": "kommo_cancelado", "periodo": "atual", "valor": 7}, {"id": "kommo_total", "periodo": "atual", "valor": 108}, {"id": "cir_fechadas", "periodo": "30d", "valor": 7}, {"id": "cir_fechadas", "periodo": "dez", "valor": 1}, {"id": "cir_fechadas", "periodo": "nov", "valor": 4}, {"id": "cir_fechadas", "periodo": "out", "valor": 1}], "checklist": [{"ordem": 1, "item": "Item de exemplo 1", "responsavel": "Pessoa A", "status": "Feito", "frente": "Site", "solicitado": "2026-12-07", "entrega": null, "feito_em": null}, {"ordem": 2, "item": "Item de exemplo 2", "responsavel": "Pessoa B", "status": "Feito", "frente": "SEO", "solicitado": "2026-12-07", "entrega": null, "feito_em": null}, {"ordem": 4, "item": "Item de exemplo 3", "responsavel": "Pessoa A", "status": "Feito", "frente": "Site", "solicitado": "2026-12-07", "entrega": "2026-12-08", "feito_em": null}, {"ordem": 3, "item": "Item de exemplo 4", "responsavel": "Pessoa B · Pessoa C", "status": "Feito", "frente": "SEO", "solicitado": "2026-12-07", "entrega": null, "feito_em": null}, {"ordem": 5, "item": "Item de exemplo 5", "responsavel": "Pessoa D", "status": "Feito", "frente": "SDR", "solicitado": "2026-12-07", "entrega": "2026-12-09", "feito_em": null}, {"ordem": 8, "item": "Item de exemplo 6", "responsavel": "Pessoa C", "status": "Feito", "frente": "Tráfego", "solicitado": "2026-12-07", "entrega": "2026-12-11", "feito_em": "2026-12-09T21:17:00Z"}, {"ordem": 4, "item": "Item de exemplo 7", "responsavel": "Pessoa C", "status": "Feito", "frente": "Tráfego", "solicitado": "2026-12-07", "entrega": "2026-12-11", "feito_em": "2026-12-11T19:42:57Z"}, {"ordem": 10, "item": "Item de exemplo 8", "responsavel": "Pessoa C", "status": "Feito", "frente": "Tráfego", "solicitado": "2026-12-07", "entrega": "2026-12-11", "feito_em": "2026-12-11T18:34:40Z"}, {"ordem": 14, "item": "Item de exemplo 9", "responsavel": "Pessoa E", "status": "Feito", "frente": "Tráfego", "solicitado": "2026-12-09", "entrega": "2026-12-10", "feito_em": "2026-12-10T16:10:00Z"}, {"ordem": 13, "item": "Item de exemplo 10", "responsavel": "Pessoa A · Pessoa B", "status": "Feito", "frente": "Site", "solicitado": "2026-12-09", "entrega": "2026-12-10", "feito_em": "2026-12-10T13:30:00Z"}, {"ordem": 16, "item": "Item de exemplo 11", "responsavel": "Pessoa F", "status": "Feito", "frente": "SDR", "solicitado": "2026-12-09", "entrega": "2026-12-11", "feito_em": "2026-12-11T14:18:56Z"}, {"ordem": 13, "item": "Item de exemplo 12", "responsavel": "Pessoa A", "status": "Feito", "frente": "Site", "solicitado": "2026-12-09", "entrega": "2026-12-10", "feito_em": "2026-12-10T18:24:18Z"}, {"ordem": 21, "item": "Item de exemplo 13", "responsavel": "Pessoa C · Pessoa F", "status": "Não iniciado", "frente": "Tráfego", "solicitado": "2026-12-09", "entrega": "2026-12-11", "feito_em": null}, {"ordem": 23, "item": "Item de exemplo 14", "responsavel": "Pessoa F", "status": "Feito", "frente": "Social", "solicitado": "2026-12-09", "entrega": "2026-12-11", "feito_em": "2026-12-11T18:11:57Z"}, {"ordem": 11, "item": "Item de exemplo 15", "responsavel": "Pessoa A · Pessoa G", "status": "Em andamento", "frente": "Site", "solicitado": "2026-12-10", "entrega": "2026-12-14", "feito_em": null}, {"ordem": 12, "item": "Item de exemplo 16", "responsavel": "Pessoa A · Pessoa B", "status": "Feito", "frente": "SEO", "solicitado": "2026-12-10", "entrega": "2026-12-10", "feito_em": "2026-12-10T14:07:23Z"}, {"ordem": 20, "item": "Item de exemplo 17", "responsavel": "Pessoa F · Pessoa H", "status": "Em andamento", "frente": "RP", "solicitado": "2026-12-10", "entrega": "2026-12-14", "feito_em": null}, {"ordem": 29, "item": "Item de exemplo 18", "responsavel": "Pessoa F · Pessoa H", "status": "Feito", "frente": "RP", "solicitado": "2026-12-10", "entrega": "2026-12-11", "feito_em": "2026-12-11T14:24:18Z"}, {"ordem": 28, "item": "Item de exemplo 19", "responsavel": "Pessoa G", "status": "Feito", "frente": "SDR", "solicitado": "2026-12-10", "entrega": "2026-12-11", "feito_em": "2026-12-11T14:20:00Z"}, {"ordem": 25, "item": "Item de exemplo 20", "responsavel": "Pessoa F · Pessoa H", "status": "Feito", "frente": "Site", "solicitado": "2026-12-10", "entrega": "2026-12-11", "feito_em": "2026-12-11T01:20:00Z"}, {"ordem": 31, "item": "Item de exemplo 21", "responsavel": "Pessoa F · Pessoa I", "status": "Feito", "frente": "Social", "solicitado": "2026-12-10", "entrega": "2026-12-10", "feito_em": "2026-12-11T01:20:00Z"}, {"ordem": 16, "item": "Item de exemplo 22", "responsavel": "Pessoa F", "status": "Feito", "frente": "Social", "solicitado": "2026-12-10", "entrega": "2026-12-11", "feito_em": "2026-12-11T18:40:24Z"}, {"ordem": 17, "item": "Item de exemplo 23", "responsavel": "Pessoa A", "status": "Feito", "frente": "Site", "solicitado": "2026-12-11", "entrega": "2026-12-11", "feito_em": "2026-12-11T18:41:48Z"}], "frentes": [{"frente": "Social", "responsavel": "Pessoa I · Pessoa J", "status": "Atenção", "resumo": "Resumo da frente em uma linha.", "proximo": "Próximo passo de exemplo 1", "pendencias": "Pendência de exemplo 1 | Pendência de exemplo 2 | Pendência de exemplo 3 | Pendência de exemplo 4", "trello": "trello_social", "pend": [{"t": "Pendência de exemplo 1", "feito": false}, {"t": "Pendência de exemplo 2", "feito": true}, {"t": "Pendência de exemplo 3", "feito": true}, {"t": "Pendência de exemplo 4", "feito": false}]}, {"frente": "Tráfego", "responsavel": "Pessoa E · Pessoa K", "status": "Atenção", "resumo": "Resumo da frente em uma linha.", "proximo": "Próximo passo de exemplo 2", "pendencias": "Pendência de exemplo 1 | Pendência de exemplo 2 | Pendência de exemplo 3 | Pendência de exemplo 4 | Pendência de exemplo 5", "trello": "trello_trafego", "pend": [{"t": "Pendência de exemplo 5", "feito": true}, {"t": "Pendência de exemplo 6", "feito": false}, {"t": "Pendência de exemplo 7", "feito": false}, {"t": "Pendência de exemplo 8", "feito": false}, {"t": "Pendência de exemplo 9", "feito": true}]}, {"frente": "SEO", "responsavel": "Pessoa B", "status": "Ok", "resumo": "Resumo da frente em uma linha.", "proximo": "Próximo passo de exemplo 3", "pendencias": "Pendência de exemplo 1 | Pendência de exemplo 2 | Pendência de exemplo 3 | Pendência de exemplo 4", "trello": "trello_seo", "pend": [{"t": "Pendência de exemplo 10", "feito": false}, {"t": "Pendência de exemplo 11", "feito": true}, {"t": "Pendência de exemplo 12", "feito": false}, {"t": "Pendência de exemplo 13", "feito": false}]}, {"frente": "Site", "responsavel": "Pessoa A", "status": "Ok", "resumo": "Resumo da frente em uma linha.", "proximo": "Próximo passo de exemplo 4", "pendencias": "Pendência de exemplo 1 | Pendência de exemplo 2 | Pendência de exemplo 3", "trello": "trello_seo", "pend": [{"t": "Pendência de exemplo 14", "feito": false}, {"t": "Pendência de exemplo 15", "feito": false}, {"t": "Pendência de exemplo 16", "feito": false}]}, {"frente": "RP", "responsavel": "Pessoa L", "status": "Ok", "resumo": "Resumo da frente em uma linha.", "proximo": "Próximo passo de exemplo 5", "pendencias": "Pendência de exemplo 1 | Pendência de exemplo 2 | Pendência de exemplo 3", "trello": "trello_rp", "pend": [{"t": "Pendência de exemplo 17", "feito": true}, {"t": "Pendência de exemplo 18", "feito": true}, {"t": "Pendência de exemplo 19", "feito": false}]}, {"frente": "SDR", "responsavel": "Pessoa D · Pessoa M", "status": "Ok", "resumo": "Resumo da frente em uma linha.", "proximo": "Próximo passo de exemplo 6", "pendencias": "Pendência de exemplo 1 | Pendência de exemplo 2 | Pendência de exemplo 3 | Pendência de exemplo 4 | Pendência de exemplo 5 | Pendência de exemplo 6", "trello": "", "pend": [{"t": "Pendência de exemplo 20", "feito": true}, {"t": "Pendência de exemplo 21", "feito": false}, {"t": "Pendência de exemplo 22", "feito": false}, {"t": "Pendência de exemplo 23", "feito": true}, {"t": "Pendência de exemplo 24", "feito": true}, {"t": "Pendência de exemplo 25", "feito": true}]}], "cir": [{"mes": "2026-10", "mes_label": "Out", "cirurgias": 1, "origens": "origem de exemplo 1"}, {"mes": "2026-11", "mes_label": "Nov", "cirurgias": 2, "origens": "origem de exemplo 2"}, {"mes": "2026-12", "mes_label": "Dez (até 14/12)", "cirurgias": 1, "origens": "origem de exemplo 3"}, {"mes": "2027-01", "mes_label": "Jan/27 (agendadas)", "cirurgias": 5, "origens": "origem de exemplo 4"}], "origens": [{"etapa": "kommo_agendada", "origem": "WhatsApp direto", "leads": 2}, {"etapa": "kommo_agendada", "origem": "Sem origem marcada", "leads": 1}, {"etapa": "kommo_cancelado", "origem": "WhatsApp direto", "leads": 3}, {"etapa": "kommo_cancelado", "origem": "Sem origem marcada", "leads": 3}, {"etapa": "kommo_cancelado", "origem": "Brazilian Body", "leads": 1}, {"etapa": "kommo_cancelado", "origem": "Meta Ads", "leads": 1}, {"etapa": "kommo_entrada", "origem": "Sem origem marcada", "leads": 1}, {"etapa": "kommo_frio", "origem": "Sem origem marcada", "leads": 30}, {"etapa": "kommo_frio", "origem": "Formulário da página", "leads": 29}, {"etapa": "kommo_frio", "origem": "WhatsApp direto", "leads": 6}, {"etapa": "kommo_morno", "origem": "Sem origem marcada", "leads": 8}, {"etapa": "kommo_morno", "origem": "WhatsApp direto", "leads": 3}, {"etapa": "kommo_quente", "origem": "Sem origem marcada", "leads": 11}, {"etapa": "kommo_quente", "origem": "WhatsApp direto", "leads": 16}, {"etapa": "kommo_standby", "origem": "WhatsApp direto", "leads": 25}, {"etapa": "kommo_standby", "origem": "Formulário da página", "leads": 4}, {"etapa": "kommo_standby", "origem": "Sem origem marcada", "leads": 2}], "gerado": "dd/mm/aaaa"};
+const nf = new Intl.NumberFormat('pt-BR'), brl = new Intl.NumberFormat('pt-BR', {style: 'currency', currency: 'BRL'});
+const fmt = (v, f) => v == null ? '—' : f === 'brl' ? brl.format(v) : f === 'short' ? (v >= 1000 ? nf.format(Math.round(v / 1000)) + ' mil' : nf.format(v)) : nf.format(v);
+const dt = (s) => { if (!s) return '—'; const p = String(s).slice(0, 10).split('-'); return p[2] + '/' + p[1]; };
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const cls = (s) => ({'Ok': 'ok', 'Feito': 'ok', 'Atenção': 'warn', 'Em andamento': 'warn', 'Crítico': 'bad'}[s] || '');
+document.getElementById('gerado').textContent = D.gerado;
+let per = 'dez', open = null, funOpen = null;
+const kpi = (id) => { const r = D.kpis.find((x) => x.id === id && (x.periodo === per || x.periodo === 'atual')); return r ? +r.valor : null; };
+const FK = {'Tráfego': [['invest_meta', 'Investimento Meta', 'brl'], ['invest_google', 'Investimento Google', 'brl'], ['cpr_meta', 'Custo/resultado Meta', 'brl'], ['consultas_trafego', 'Consultas do tráfego']], 'SDR': [['leads', 'Leads no período'], ['consultas', 'Consultas no período'], ['meta_consultas', 'Meta de consultas/mês'], ['kommo_total', 'Kommo hoje · ativos'], ['kommo_quente', 'Kommo · quentes'], ['kommo_agendada', 'Kommo · consulta agendada']], 'Social': [['seg_dr', 'Seguidores do Dr.', 'short'], ['seg_clinica', 'Seguidores da clínica', 'short']], 'SEO': [['blog_views', 'Views do blog/dia'], ['seo_nota', 'Nota da auditoria']], 'Site': [['seo_nota', 'Nota da auditoria']]};
+const STG = [['kommo_total', 'Leads ativos', '#2B201A'], ['kommo_entrada', 'Entrada', '#b9a995'], ['kommo_frio', 'Lead (frio)', '#b9a995'], ['kommo_morno', 'Qualificação (morno)', '#C9B08A'], ['kommo_quente', 'Em agendamento (quente)', '#C9B08A'], ['kommo_agendada', 'Consulta agendada', '#2B201A'], ['kommo_standby', 'Stand by', '#b9a995'], ['kommo_realizada', 'Consulta realizada', '#2B201A'], ['kommo_cir_nao', 'Cirurgia não fechada', '#b9a995'], ['kommo_cir_fechada', 'Cirurgia fechada', '#2B201A'], ['kommo_desq', 'Desqualificado', '#b9a995'], ['kommo_cancelado', 'Cancelado', '#b9a995']];
+
+function kpis() {
+  document.querySelectorAll('[data-k]').forEach((e) => { e.textContent = fmt(kpi(e.dataset.k), e.dataset.f); });
+  document.getElementById('invest').textContent = brl.format((kpi('invest_meta') || 0) + (kpi('invest_google') || 0)).replace(/,\d\d$/, '');
+}
+function mapa() {
+  const m = document.getElementById('map'); m.replaceChildren();
+  D.frentes.forEach((r) => {
+    const o = open === r.frente, c = el('div', 'f' + (o ? ' open' : '')), b = el('button', 'fbtn'); b.type = 'button';
+    const h = el('div', 'fh'); h.append(el('span', 'fn', r.frente), el('span', 'chip ' + cls(r.status), r.status));
+    const nx = el('p', 'fp'); nx.append(el('span', null, 'Próximo passo: '), document.createTextNode(r.proximo));
+    const mo = el('div', 'more', o ? 'Fechar ▴' : 'Abrir ▾');
+    b.append(h, el('div', 'fr', r.responsavel), el('p', 'fp', r.resumo), nx, mo);
+    b.onclick = () => { open = o ? null : r.frente; mapa(); };
+    c.append(b);
+    if (o) {
+      const det = el('div', 'det');
+      const ks = FK[r.frente] || [];
+      if (ks.length) { const bl = el('div'); bl.append(el('h3', null, 'Indicadores')); const mi = el('div', 'mini'); ks.forEach(([id, l, f]) => { const x = el('div'); x.append(el('p', null, l), el('strong', null, fmt(kpi(id), f))); mi.append(x); }); bl.append(mi); det.append(bl); }
+      const pb = el('div'); pb.append(el('h3', null, 'Pendências')); const ul = el('ul', 'l');
+      r.pend.forEach((p) => ul.append(el('li', p.feito ? 'dn' : null, (p.feito ? '✓ ' : '○ ') + p.t))); pb.append(ul); det.append(pb);
+      const items = D.checklist.filter((x) => x.frente === r.frente);
+      if (items.length) { const cb = el('div'); cb.append(el('h3', null, 'Checklist do Dr.')); const cu = el('ul', 'l'); items.forEach((x) => cu.append(el('li', x.status === 'Feito' ? 'dn' : null, (x.status === 'Feito' ? '✓ ' : '○ ') + x.item + ' · ' + x.status))); cb.append(cu); det.append(cb); }
+      c.append(det);
+    }
+    m.append(c);
+  });
+  requestAnimationFrame(links);
+}
+function links() {
+  const sec = document.getElementById('mapa'), from = document.getElementById('bia');
+  let svg = sec.querySelector('svg.links'); if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'links'); sec.prepend(svg); }
+  const sr = sec.getBoundingClientRect(); svg.setAttribute('width', sr.width); svg.setAttribute('height', sr.height); svg.replaceChildren();
+  const fr = from.getBoundingClientRect(), ox = fr.left + fr.width / 2 - sr.left, oy = fr.bottom - sr.top;
+  const cards = [...sec.querySelectorAll('.f')]; if (!cards.length) return;
+  const top = Math.min(...cards.map((c) => c.getBoundingClientRect().top));
+  cards.forEach((c) => { const r = c.getBoundingClientRect(); if (r.top > top + 4) return; const tx = r.left + r.width / 2 - sr.left, ty = r.top - sr.top, my = oy + (ty - oy) / 2; const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', `M${ox},${oy} C${ox},${my} ${tx},${my} ${tx},${ty}`); svg.append(p); });
+}
+function funil() {
+  const f = document.getElementById('fun'); f.replaceChildren();
+  const tot = kpi('kommo_total') || 0, max = Math.max(...STG.map(([id]) => kpi(id) || 0), 1);
+  STG.forEach(([id, l, col]) => {
+    const v = kpi(id) || 0, o = funOpen === id, b = el('button'); b.type = 'button';
+    const pc = tot && id !== 'kommo_total' ? ' (' + (v / tot > 0 && v / tot < .01 ? '<1%' : Math.round(v / tot * 100) + '%') + ')' : '';
+    const bar = el('span', 'bar'), i = el('i'); i.style.width = (v ? Math.max(1, v / max * 100) : 0) + '%'; i.style.background = col; bar.append(i);
+    b.append(el('span', null, l), bar, el('span', 'num', nf.format(v) + pc), el('span', null, id === 'kommo_total' ? '' : (o ? '▴' : '▾')));
+    if (id === 'kommo_total') b.disabled = true; else b.onclick = () => { funOpen = o ? null : id; funil(); };
+    f.append(b);
+    if (o) {
+      const d = el('div', 'fd'), os = D.origens.filter((x) => x.etapa === id).sort((a, c) => c.leads - a.leads);
+      if (!os.length) d.append(el('p', 'empty', 'Sem origens registradas para esta etapa.'));
+      else { const t = el('table'); t.innerHTML = '<thead><tr><th>Origem</th><th class="num">Leads</th></tr></thead>'; const tb = el('tbody'); os.forEach((x) => { const tr = el('tr'); tr.append(el('td', null, x.origem), el('td', 'num', nf.format(x.leads))); tb.append(tr); }); t.append(tb); d.append(t); }
+      f.append(d);
+    }
+  });
+}
+function cirurgias() {
+  const box = document.getElementById('cir'); box.replaceChildren();
+  const rows = D.cir, W = box.clientWidth || 320, H = 190, mt = 24, mb = 26, META = 8, NS = 'http://www.w3.org/2000/svg';
+  const max = Math.max(META, ...rows.map((r) => r.cirurgias)), y = (v) => H - mb - (H - mb - mt) * v / max;
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('width', W); svg.setAttribute('height', H);
+  const tip = el('div', 'tip'); const bw = W / rows.length;
+  const mk = (t, a) => { const e = document.createElementNS(NS, t); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); svg.append(e); return e; };
+  mk('line', {x1: 0, x2: W, y1: H - mb, y2: H - mb, stroke: '#C9B08A'});
+  mk('line', {x1: 0, x2: W, y1: y(META), y2: y(META), stroke: '#C9B08A', 'stroke-dasharray': '4 4'});
+  mk('text', {x: W, y: y(META) - 5, 'text-anchor': 'end', class: 'vl'}).textContent = 'Meta de cirurgia (8)';
+  rows.forEach((r, i) => {
+    const x = i * bw + bw * .25, w = bw * .5, sel = r.mes === {dez: '2026-12', nov: '2026-11', out: '2026-10'}[per];
+    const rc = mk('rect', {x, width: w, y: y(r.cirurgias), height: H - mb - y(r.cirurgias), rx: 4, fill: sel ? '#C9B08A' : '#2B201A'});
+    rc.addEventListener('pointermove', (ev) => { const b = box.getBoundingClientRect(); tip.style.display = 'block'; tip.textContent = r.mes_label + ': ' + r.cirurgias + ' cirurgia(s)\nOrigem: ' + (r.origens || 'a confirmar'); tip.style.left = Math.min(ev.clientX - b.left + 10, W - 220) + 'px'; tip.style.top = (ev.clientY - b.top - 40) + 'px'; });
+    rc.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
+    mk('text', {x: x + w / 2, y: y(r.cirurgias) - 6, 'text-anchor': 'middle', class: 'vl'}).textContent = r.cirurgias;
+    mk('text', {x: x + w / 2, y: H - 8, 'text-anchor': 'middle'}).textContent = r.mes_label;
+  });
+  box.append(svg, tip);
+}
+function checklist() {
+  const tb = document.getElementById('chk'); tb.replaceChildren();
+  const dr = (r) => /^Dr\. Jos/.test(r.responsavel) ? 1 : 0, ent = (r) => r.entrega || '9999';
+  D.checklist.filter((r) => r.status !== 'Feito').sort((a, b) => dr(a) - dr(b) || ent(a).localeCompare(ent(b)) || a.ordem - b.ordem).forEach((r) => {
+    const tr = el('tr'); const st = el('td'); st.append(el('span', 'chip ' + cls(r.status), r.status));
+    tr.append(el('td', null, dt(r.solicitado)), el('td', null, r.item), el('td', null, r.responsavel), st, el('td', null, dt(r.entrega))); tb.append(tr);
+  });
+  const f = D.checklist.filter((r) => r.status === 'Feito'), ul = document.getElementById('arq'); ul.replaceChildren();
+  document.getElementById('arqn').textContent = f.length;
+  f.forEach((r) => ul.append(el('li', null, '✓ ' + r.item + ' · ' + r.responsavel + (r.feito_em ? ' · feito em ' + dt(r.feito_em) : r.entrega ? ' · entrega ' + dt(r.entrega) : ''))));
+}
+document.getElementById('per').onchange = (e) => { per = e.target.value; kpis(); mapa(); cirurgias(); };
+window.addEventListener('resize', () => { links(); cirurgias(); });
+kpis(); mapa(); funil(); cirurgias(); checklist();
+
+function social() {
+  const S = D.social; if (!S) return;
+  const n = (v) => v == null ? '—' : Number(v).toLocaleString('pt-BR');
+  const P = S.posts;
+  document.getElementById('so-posts').textContent = P.length;
+  document.getElementById('so-ig').textContent = P.filter((x) => /^Instagram/.test(x.canal)).length;
+  document.getElementById('so-col').textContent = P.filter((x) => x.collab).length;
+  const kv = (id) => { const r = D.kpis.find((x) => x.id === id && x.periodo === 'atual'); return r ? +r.valor : 0; };
+  const seg = kv('seg_dr') + kv('seg_clinica'); document.getElementById('so-seg').textContent = seg >= 1000 ? Math.round(seg / 1000) + ' mil' : seg;
+  document.getElementById('so-prod').textContent = S.prod.filter((x) => !/Bloqueados/.test(x.etapa)).reduce((a, x) => a + x.n, 0);
+  const pr = S.prod.find((x) => /^Prontos/.test(x.etapa)); document.getElementById('so-pr').textContent = pr ? pr.n : '—';
+  const cb = document.getElementById('so-canais'); cb.replaceChildren();
+  S.canais.forEach((r) => { const c = el('div', 'canal'); const h = el('div', 'fh'); h.append(el('b', null, r.canal), el('span', 'chip ' + cls(r.status), r.status)); c.append(h, el('p', 'kv', n(r.posts)), el('p', null, r.detalhe), el('p', null, 'Hoje: ' + r.ritmo + (r.ultimo ? ' · último ' + dt(r.ultimo) : '')), el('p', null, 'Combinado: ' + r.meta), el('p', null, r.papel)); cb.append(c); });
+  const wk = (s) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
+  const g = {}; P.forEach((x) => { const k = wk(x.data); (g[k] = g[k] || []).push(x); });
+  const rows = Object.keys(g).sort().map((k) => { const c = {}; g[k].forEach((x) => c[x.canal] = (c[x.canal] || 0) + 1); return {label: dt(k), v: g[k].length, txt: Object.entries(c).map(([a, b]) => a + ': ' + b).join('\n')}; });
+  const box = document.getElementById('so-sem'); box.replaceChildren();
+  const W = box.clientWidth || 600, H = 180, mb = 26, mt = 18, max = Math.max(...rows.map((r) => r.v), 1), bw = W / rows.length;
+  const y = (v) => H - mb - (H - mb - mt) * v / max;
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('width', W); svg.setAttribute('height', H);
+  const tip = el('div', 'tip');
+  const mk = (tag, a) => { const e = document.createElementNS(NS, tag); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); svg.append(e); return e; };
+  rows.forEach((r, i) => { const x = i * bw + bw * .2, w = bw * .6; const rc = mk('rect', {x, width: w, y: y(r.v), height: H - mb - y(r.v), rx: 4, fill: '#2B201A'});
+    rc.addEventListener('pointermove', (ev) => { const b = box.getBoundingClientRect(); tip.style.display = 'block'; tip.textContent = 'Semana de ' + r.label + ': ' + r.v + ' posts\n' + r.txt; tip.style.left = Math.min(ev.clientX - b.left + 10, W - 220) + 'px'; tip.style.top = (ev.clientY - b.top - 40) + 'px'; });
+    rc.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
+    mk('text', {x: x + w / 2, y: y(r.v) - 6, 'text-anchor': 'middle', class: 'vl'}).textContent = r.v;
+    mk('text', {x: x + w / 2, y: H - 8, 'text-anchor': 'middle'}).textContent = r.label; });
+  box.append(svg, tip);
+  const dow = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+  const ct = document.getElementById('so-cal'); ct.replaceChildren();
+  S.cal.forEach((r) => { const tr = el('tr'); tr.append(el('td', null, dow[new Date(r.data + 'T12:00:00').getDay()] + ' ' + dt(r.data)), el('td', null, r.instagram), el('td', null, r.linkedin), el('td', null, r.shorts_tiktok), el('td', null, r.material)); ct.append(tr); });
+  const pd = document.getElementById('so-prd'); pd.replaceChildren();
+  S.prod.forEach((r) => { const d = el('details'); const s = el('summary'); s.append(el('p', 'kl', r.etapa), el('p', 'kv', r.n)); const ul = el('ul'); r.itens.split('|').map((t) => t.trim()).filter(Boolean).forEach((t) => ul.append(el('li', null, t))); d.append(s, ul); pd.append(d); });
+  lista();
+}
+let soF = 'Todos';
+function lista() {
+  const P = D.social.posts, f = document.getElementById('so-filt'); f.replaceChildren();
+  ['Todos', ...new Set(P.map((x) => x.canal))].forEach((c) => { const b = el('button', c === soF ? 'on' : null, c); b.onclick = () => { soF = c; lista(); }; f.append(b); });
+  const tb = document.getElementById('so-lst'); tb.replaceChildren();
+  P.filter((x) => soF === 'Todos' || x.canal === soF).sort((a, b) => (b.data + b.hora).localeCompare(a.data + a.hora)).forEach((r) => {
+    const tr = el('tr'); const l = el('td'); if (/^https:\/\//.test(r.link)) { const a = el('a', null, 'abrir'); a.href = r.link; a.target = '_blank'; a.rel = 'noopener'; l.append(a); }
+    tr.append(el('td', null, dt(r.data) + ' ' + (r.hora || '')), el('td', null, r.canal), el('td', null, r.formato), el('td', null, r.titulo), l); tb.append(tr); });
+}
+const smb = document.getElementById('smbtn');
+function sdrMin(m) { if (m == null) return '—'; if (m < 60) return Math.round(m) + ' min'; const h = m / 60; return h < 24 ? h.toLocaleString('pt-BR', {maximumFractionDigits: 1}) + ' h' : (h / 24).toLocaleString('pt-BR', {maximumFractionDigits: 1}) + ' dias'; }
+function hbars(box, rows) { box.replaceChildren(); const max = Math.max(...rows.map((r) => r.v), 1); rows.forEach((r) => { const d = el('div', 'hb'); const b = el('span', 'bar'); const i = el('i'); i.style.width = (r.v / max * 100) + '%'; i.style.background = r.c; b.append(i); d.append(el('span', null, r.l), b, el('span', 'num', r.t)); box.append(d); }); }
+function sdr() {
+  const S = D.sdr; if (!S) return;
+  const k = (id) => { const r = S.resumo.find((x) => x.id === id); return r ? r.valor : null; };
+  const at = S.resumo.find((x) => x.id === 'atualizado'); if (at) document.getElementById('sdr-sub').textContent = 'Atendimento no WhatsApp do Kommo desde 01/12 · atualizado em ' + at.texto;
+  document.getElementById('sdr-biz').textContent = sdrMin(k('mediana_biz')); document.getElementById('sdr-15').textContent = k('pct15_biz') + '%';
+  document.getElementById('sdr-noite').textContent = sdrMin(k('mediana_noite')); document.getElementById('sdr-n60').textContent = k('p60_noite') + '%'; document.getElementById('sdr-fds').textContent = sdrMin(k('mediana_fds')); document.getElementById('sdr-nfds').textContent = k('n_fds'); document.getElementById('sdr-first').textContent = sdrMin(k('mediana_primeira'));
+  document.getElementById('sdr-pend').textContent = k('pend'); document.getElementById('sdr-pend24').textContent = k('pend24');
+  const tot = S.faixas.reduce((a, x) => a + x.respostas, 0) || 1;
+  hbars(document.getElementById('sdr-fx'), S.faixas.map((x, i) => ({l: x.faixa, v: x.respostas, c: i < 2 ? '#2B201A' : i < 4 ? '#C9B08A' : '#b9a995', t: x.respostas.toLocaleString('pt-BR') + ' (' + Math.round(x.respostas / tot * 100) + '%)'})));
+  document.getElementById('sdr-qsub').textContent = 'Em quantas das ' + S.qual.n + ' conversas lidas a SDR fez cada passo do roteiro. Outros ' + S.qual.sem + ' leads não receberam nenhuma mensagem.';
+  hbars(document.getElementById('sdr-cr'), S.qual.crit.map(([l, p]) => ({l, v: p, c: p >= 70 ? '#2B201A' : p >= 40 ? '#C9B08A' : '#b9a995', t: p + '%'})));
+  const et = document.getElementById('sdr-et'); et.replaceChildren();
+  S.etapas.forEach((r) => { const tr = et.insertRow(); tr.insertCell().textContent = r.etapa; [r.n, r.nota, r.valor, r.paradas, r.sem].forEach((v) => { const c = tr.insertCell(); c.className = 'num'; c.textContent = v; }); });
+  const dd = document.getElementById('sdr-dias'); dd.replaceChildren(); const dow = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+  S.dias.forEach((r) => { const tr = dd.insertRow(); const w = new Date(r.data + 'T12:00:00').getDay(); if (w === 0 || w === 6) tr.style.color = 'var(--soft)'; tr.insertCell().textContent = dow[w] + ' ' + dt(r.data); [r.recebidas, r.enviadas, r.respostas, sdrMin(r.mediana_min), r.pct_15 + '%'].forEach((v) => { const c = tr.insertCell(); c.className = 'num'; c.textContent = v; }); });
+  const fb = document.getElementById('sdr-fds'); fb.replaceChildren(); (S.fds || []).forEach((r) => { const tr = fb.insertRow(); const w = new Date(r.data + 'T12:00:00').getDay(); tr.insertCell().textContent = dow[w] + ' ' + dt(r.data); [r.n, r.manha, r.tarde, r.noite, r.resp_dia].forEach((v) => { const c = tr.insertCell(); c.className = 'num'; c.textContent = v; }); tr.insertCell().textContent = r.seg_de ? r.seg_de.replace(':', 'h') + ' a ' + r.seg_ate.replace(':', 'h') : '—'; [r.sem, r.agendou].forEach((v) => { const c = tr.insertCell(); c.className = 'num'; c.textContent = v; }); });
+  ['bom', 'atencao', 'passos'].forEach((t) => { const ul = document.getElementById('sdr-' + t); ul.replaceChildren(); S.notas.filter((x) => x.tipo === t).forEach((x) => ul.append(el('li', null, x.texto))); });
+}
+const sdb = document.getElementById('sdrbtn');
+function view(v) { document.body.classList.toggle('v-social', v === 'social'); document.body.classList.toggle('v-sdr', v === 'sdr'); smb.classList.toggle('on', v === 'social'); sdb.classList.toggle('on', v === 'sdr'); smb.textContent = v === 'social' ? '← Marketing' : 'Social media'; sdb.textContent = v === 'sdr' ? '← Marketing' : 'Relatório SDR'; if (v === 'social') social(); else if (v === 'sdr') sdr(); else { links(); cirurgias(); } window.scrollTo({top: 0, behavior: 'smooth'}); }
+smb.onclick = (e) => { e.preventDefault(); view(document.body.classList.contains('v-social') ? 'mkt' : 'social'); };
+sdb.onclick = (e) => { e.preventDefault(); view(document.body.classList.contains('v-sdr') ? 'mkt' : 'sdr'); };
+document.querySelectorAll('nav a[href^="#"]').forEach((a) => a.addEventListener('click', () => { if (document.body.classList.contains('v-social') || document.body.classList.contains('v-sdr')) { document.body.classList.remove('v-social', 'v-sdr'); smb.classList.remove('on'); sdb.classList.remove('on'); smb.textContent = 'Social media'; sdb.textContent = 'Relatório SDR'; links(); cirurgias(); } }));
+if (location.hash === '#sdr') view('sdr');
+if (location.hash === '#social') view('social');
+</script>
+</body>
+</html>
