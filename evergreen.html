@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tráfego pago · Dr. José Salim Cury</title>
+<style>
+:root{--cafe:#2B201A;--creme:#F4EDE2;--ouro:#C9B08A;--soft:#7a6c62;--line:#ECE7DF;--bg:#F6F4F0;--card:#fff;--ok:#2f5a2c;--okbg:#EFF6EE;--warn:#7a4e14;--warnbg:#FBF1E4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cafe);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Inter,Arial,sans-serif;font-size:15px;line-height:1.45}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 24px 60px;display:flex;flex-direction:column;gap:20px}
+.note{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:10px 16px;font-size:13px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+h1{font-weight:300;letter-spacing:.14em;font-size:1.5rem;margin:0}
+.sub{color:var(--soft);font-size:13px;margin:4px 0 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:13px;border:0;border-radius:999px;padding:7px 14px;background:#ECE7DF;color:var(--soft);cursor:pointer}
+.tabs button.on{background:var(--cafe);color:#fff}
+.card{background:var(--card);border-radius:18px;box-shadow:0 1px 2px rgba(43,32,26,.04),0 8px 24px rgba(43,32,26,.05);padding:24px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.big .card{padding:28px 26px}
+.kl{font-size:14px;color:var(--soft);margin:0}
+.kv{font-size:3.2rem;font-weight:300;line-height:1.05;margin:10px 0 8px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.ks{font-size:13px;color:var(--soft);margin:0}
+.ks b{color:var(--cafe);font-weight:500}
+.hero{border-top:4px solid var(--ouro)}
+.alert .kv{color:#7a4e14}
+.frase{font-size:1.15rem;line-height:1.5;margin:0}
+.frase b{font-weight:600}
+h2{font-size:1.05rem;font-weight:500;margin:0 0 4px}
+.funil{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}
+.etapa{background:#FAF8F5;border-radius:14px;padding:16px;position:relative}
+.etapa .n{font-size:2.2rem;font-weight:300;font-variant-numeric:tabular-nums;line-height:1.1;margin:6px 0}
+.etapa .p{font-size:12px;color:var(--soft)}
+.etapa .t{font-size:13px;color:var(--soft)}
+.etapa.dark{background:var(--cafe);color:#fff}
+.etapa.dark .t,.etapa.dark .p{color:#d9cfc4}
+.bar{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:18px 0 10px}
+.bar span{display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;white-space:nowrap;overflow:hidden}
+.leg{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--soft)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.canais{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.mini div{background:#FAF8F5;border-radius:12px;padding:12px}
+.mini p{margin:0;font-size:12px;color:var(--soft)}
+.mini strong{display:block;font-size:1.5rem;font-weight:300;margin-top:4px;font-variant-numeric:tabular-nums}
+ul.pedidos{margin:10px 0 0;padding-left:18px;line-height:1.7}
+.foot{font-size:12px;color:var(--soft);text-align:center}
+@media(max-width:760px){.funil{grid-template-columns:1fr 1fr}.kv{font-size:2.6rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="note">Exemplo de como o Dr. José gostaria de ver o painel da agência: os números principais em destaque e, em uma frase, quanto foi investido e o que voltou em consultas. Os números são reais, tirados do painel Evergreen e do Kommo.</p>
+  <header>
+    <div><h1>TRÁFEGO PAGO · DR. JOSÉ CURY</h1><p class="sub" id="per-sub"></p></div>
+    <div class="tabs" id="tabs"></div>
+  </header>
+
+  <section class="big">
+    <div class="card hero"><p class="kl">Investido</p><p class="kv" id="k-inv"></p><p class="ks">Meta + Google, sem o fee da agência</p></div>
+    <div class="card hero"><p class="kl">Leads recebidos</p><p class="kv" id="k-leads"></p><p class="ks"><b id="k-cpl"></b> por lead</p></div>
+    <div class="card hero"><p class="kl">Leads qualificados</p><p class="kv" id="k-qual"></p><p class="ks"><b id="k-desq"></b> desqualificados no período</p></div>
+    <div class="card hero alert"><p class="kl">Consultas vindas dos anúncios</p><p class="kv" id="k-cons"></p><p class="ks" id="k-cpc"></p></div>
+  </section>
+
+  <section class="card"><p class="frase" id="frase"></p></section>
+
+  <section class="card">
+    <h2>Do anúncio à cirurgia</h2>
+    <p class="sub">Quantos leads passaram por cada etapa e quanto da etapa anterior seguiu para a próxima.</p>
+    <div class="funil" id="funil"></div>
+  </section>
+
+  <section class="card">
+    <h2>Para onde foram os leads</h2>
+    <p class="sub">Situação hoje dos leads que chegaram no período.</p>
+    <div class="bar" id="bar"></div>
+    <div class="leg" id="leg"></div>
+  </section>
+
+  <section class="canais" id="canais"></section>
+
+  <section class="card">
+    <h2>O que o Dr. pede no painel da agência</h2>
+    <ul class="pedidos">
+      <li>Os quatro números lá de cima, grandes, na primeira tela: investido, leads, qualificados e consultas.</li>
+      <li>Uma frase que resuma o período: quanto foi investido e quantas consultas e cirurgias voltaram.</li>
+      <li>O funil do anúncio até a cirurgia, com a porcentagem que passa de uma etapa para a outra.</li>
+      <li>Meta e Google lado a lado, com o custo por lead e o custo por consulta de cada um.</li>
+      <li>O mesmo filtro de período para tudo (mês atual, últimos 30 dias, mês passado).</li>
+      <li>Cards de leads, nomes e telefones numa segunda tela, só para quem opera.</li>
+    </ul>
+  </section>
+  <p class="foot" id="foot"></p>
+</div>
+<script>
+const D = {"per": {"dez": {"tab": "Dezembro (até 14/12)", "label": "Dezembro, até 14/12", "curto": "dezembro", "qualif": 1, "cons_traf": 1, "cir_traf": 0, "leads": 378, "novos": 121, "atend": 117, "desq": 140, "invest_meta": 10816.97, "invest_google": 4834.53, "res_meta": 324, "res_google": 22, "cpr_meta": 33.39, "cpr_google": 220.81}, "30d": {"tab": "Últimos 30 dias", "label": "Últimos 30 dias (15/11 a 14/12)", "curto": "os últimos 30 dias", "qualif": 1, "cons_traf": 1, "cir_traf": 0, "leads": 1343, "novos": 164, "atend": 126, "desq": 1053, "invest_meta": 26064.05, "invest_google": 10506.19, "res_meta": 1504, "res_google": 47, "cpr_meta": 17.33, "cpr_google": 223.54}, "nov": {"tab": "Novembro", "label": "Novembro", "curto": "novembro", "qualif": 0, "cons_traf": 0, "cir_traf": 0, "leads": 1291, "novos": 63, "atend": 9, "desq": 1219, "invest_meta": 27679.55, "invest_google": 9298.39, "res_meta": 2133, "res_google": 43, "cpr_meta": 12.98, "cpr_google": 216.24}}, "atualizado": "14/12 às 14h20", "fonte": "Fontes: painel Evergreen (leads, status e mídia) e Kommo (consultas). Qualificado = lead que agendou consulta."};
+const nf = new Intl.NumberFormat('pt-BR');
+const brl = (v) => v == null ? '—' : v.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL', maximumFractionDigits: 0});
+const brl2 = (v) => v == null ? '—' : v.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2});
+const int = (v) => v == null ? '—' : nf.format(v);
+const pct = (a, b) => (a == null || !b) ? '' : (a / b < 0.01 && a > 0 ? '<1%' : Math.round(a / b * 100) + '%');
+const $ = (id) => document.getElementById(id);
+let per = 'dez';
+function el(t, c, x) { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+function draw() {
+  const P = D.per[per];
+  $('per-sub').textContent = P.label + ' · atualizado em ' + D.atualizado;
+  const inv = P.invest_meta + P.invest_google, leads = P.leads;
+  $('k-inv').textContent = brl(inv);
+  $('k-leads').textContent = int(leads);
+  $('k-cpl').textContent = brl2(leads ? inv / leads : null);
+  $('k-qual').textContent = int(P.qualif);
+  $('k-desq').textContent = int(P.desq);
+  $('k-cons').textContent = int(P.cons_traf);
+  $('k-cpc').textContent = P.cons_traf ? brl(inv / P.cons_traf) + ' investidos por consulta' : 'nenhuma consulta ainda';
+  $('frase').innerHTML = '';
+  const f = $('frase');
+  f.append((per === '30d' ? 'Nos ' : 'Em ') + P.curto.replace(/^os /, '') + ' foram investidos ', el('b', null, brl(inv)), ' em anúncios. Chegaram ', el('b', null, int(leads) + ' leads'), ', ', el('b', null, int(P.qualif) + ' ' + (P.qualif === 1 ? 'virou qualificado' : 'viraram qualificados')), ' e ', el('b', null, int(P.cons_traf) + ' ' + (P.cons_traf === 1 ? 'consulta agendada' : 'consultas agendadas')), ' vieram dos anúncios. Cirurgias vindas dos anúncios: ', el('b', null, int(P.cir_traf)), '.');
+  const steps = [['Leads recebidos', leads], ['Atendidos', P.atend + (P.qualif || 0)], ['Qualificados', P.qualif], ['Consultas', P.cons_traf], ['Cirurgias', P.cir_traf]];
+  const fu = $('funil'); fu.replaceChildren();
+  steps.forEach(([t, n], i) => { const d = el('div', 'etapa' + (i === 4 ? ' dark' : '')); d.append(el('div', 't', t), el('div', 'n', int(n)), el('div', 'p', i ? (pct(n, steps[i - 1][1]) ? pct(n, steps[i - 1][1]) + ' da etapa anterior' : '—') : '100%')); fu.append(d); });
+  const parts = [['Desqualificados', P.desq, '#b9a995'], ['Sem triagem', P.novos, '#C9B08A'], ['Em atendimento', P.atend, '#6b5d54'], ['Qualificados', P.qualif || 0, '#2B201A']];
+  const tot = parts.reduce((a, p) => a + (p[1] || 0), 0) || 1;
+  const bar = $('bar'), leg = $('leg'); bar.replaceChildren(); leg.replaceChildren();
+  parts.forEach(([t, n, c]) => { const s = el('span', null, (n || 0) / tot > 0.07 ? pct(n, tot) : ''); s.style.width = ((n || 0) / tot * 100) + '%'; s.style.background = c; bar.append(s); const l = el('span'); const i = el('i'); i.style.background = c; l.append(i, t + ': ' + int(n) + ' (' + (pct(n, tot) || '0%') + ')'); leg.append(l); });
+  const ca = $('canais'); ca.replaceChildren();
+  [['Meta Ads', P.invest_meta, P.res_meta, P.cpr_meta], ['Google Ads', P.invest_google, P.res_google, P.cpr_google]].forEach(([n, i, r, c]) => {
+    const d = el('div', 'card'); d.append(el('h2', null, n), el('p', 'sub', 'Investido no período'));
+    const v = el('p', 'kv', brl(i)); v.style.fontSize = '2.4rem'; d.append(v);
+    const m = el('div', 'mini'); [['Resultados', int(r)], ['Custo por resultado', brl2(c)], ['% do investimento', pct(i, inv)]].forEach(([a, b]) => { const x = el('div'); x.append(el('p', null, a), el('strong', null, b)); m.append(x); });
+    d.append(m); ca.append(d);
+  });
+  $('foot').textContent = D.fonte;
+  document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.p === per));
+}
+Object.entries(D.per).forEach(([k, P]) => { const b = el('button', null, P.tab); b.dataset.p = k; b.onclick = () => { per = k; draw(); }; $('tabs').append(b); });
+draw();
+</script>
+</body>
+</html>
