@@ -291,13 +291,13 @@
  },
  {
   "ordem": 34,
-  "item": "Analisar a forma de abordagem da SDR",
+  "item": "Analisar a forma de abordagem da SDR (diagnóstico e roteiro entregues)",
   "responsavel": "Bianca",
-  "status": "Não iniciado",
+  "status": "Feito",
   "frente": "SDR",
   "solicitado": "2026-12-15",
   "entrega": null,
-  "feito_em": null
+  "feito_em": "2026-12-15"
  },
  {
   "ordem": 35,
@@ -361,12 +361,12 @@
  },
  {
   "ordem": 41,
-  "item": "Ver ajustes no site",
+  "item": "Ver ajustes no site (análise enviada ao Celso)",
   "responsavel": "Celso",
-  "status": "Não iniciado",
+  "status": "Feito",
   "frente": "Site",
   "solicitado": "2026-12-15",
   "entrega": null,
-  "feito_em": null
+  "feito_em": "2026-12-15"
  }
 ]
