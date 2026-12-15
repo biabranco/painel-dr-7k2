@@ -1,0 +1,292 @@
+[
+ {
+  "ordem": 1,
+  "item": "Linktree trocado por página própria",
+  "responsavel": "Celso",
+  "status": "Feito",
+  "frente": "Site",
+  "solicitado": "2026-12-07",
+  "entrega": null,
+  "feito_em": null
+ },
+ {
+  "ordem": 2,
+  "item": "Copy do site",
+  "responsavel": "Cecília",
+  "status": "Feito",
+  "frente": "SEO",
+  "solicitado": "2026-12-07",
+  "entrega": null,
+  "feito_em": null
+ },
+ {
+  "ordem": 3,
+  "item": "Site novo no ar",
+  "responsavel": "Celso",
+  "status": "Feito",
+  "frente": "Site",
+  "solicitado": "2026-12-07",
+  "entrega": "2026-12-08",
+  "feito_em": null
+ },
+ {
+  "ordem": 4,
+  "item": "Auditoria do site novo",
+  "responsavel": "Cecília · Evergreen",
+  "status": "Feito",
+  "frente": "SEO",
+  "solicitado": "2026-12-07",
+  "entrega": null,
+  "feito_em": null
+ },
+ {
+  "ordem": 5,
+  "item": "Qualificar leads de nov/dez",
+  "responsavel": "Nad",
+  "status": "Feito",
+  "frente": "SDR",
+  "solicitado": "2026-12-07",
+  "entrega": "2026-12-09",
+  "feito_em": null
+ },
+ {
+  "ordem": 6,
+  "item": "Google Ads R$ 12.750 + frases 'melhor cirurgião'",
+  "responsavel": "Evergreen",
+  "status": "Feito",
+  "frente": "Tráfego",
+  "solicitado": "2026-12-07",
+  "entrega": "2026-12-11",
+  "feito_em": "2026-12-09T21:17:00Z"
+ },
+ {
+  "ordem": 7,
+  "item": "ChatGPT Ads R$ 2.000 (Facelift): não aprovado pelo ChatGPT, aguardando retorno da OpenAI",
+  "responsavel": "Evergreen",
+  "status": "Em andamento",
+  "frente": "Tráfego",
+  "solicitado": "2026-12-07",
+  "entrega": "2026-12-11",
+  "feito_em": null
+ },
+ {
+  "ordem": 8,
+  "item": "TikTok busca R$ 2.000 (Facelift)",
+  "responsavel": "Evergreen",
+  "status": "Feito",
+  "frente": "Tráfego",
+  "solicitado": "2026-12-07",
+  "entrega": "2026-12-11",
+  "feito_em": "2026-12-11T18:34:40Z"
+ },
+ {
+  "ordem": 10,
+  "item": "Auditoria do tagueamento (Kommo → Meta)",
+  "responsavel": "Lucas (Evergreen)",
+  "status": "Feito",
+  "frente": "Tráfego",
+  "solicitado": "2026-12-09",
+  "entrega": "2026-12-10",
+  "feito_em": "2026-12-10T16:10:00Z"
+ },
+ {
+  "ordem": 11,
+  "item": "Subir o site em inglês e espanhol",
+  "responsavel": "Celso · Cecília",
+  "status": "Feito",
+  "frente": "Site",
+  "solicitado": "2026-12-09",
+  "entrega": "2026-12-10",
+  "feito_em": "2026-12-10T13:30:00Z"
+ },
+ {
+  "ordem": 12,
+  "item": "Unificar os acessos do Kommo em 3 (SDR, Bianca e Dr. José, que divide o dele com o Thales)",
+  "responsavel": "Bianca",
+  "status": "Feito",
+  "frente": "SDR",
+  "solicitado": "2026-12-09",
+  "entrega": "2026-12-11",
+  "feito_em": "2026-12-11T14:18:56Z"
+ },
+ {
+  "ordem": 13,
+  "item": "Celso passar o acesso da Hostinger: login e senha, valor da assinatura e data de vencimento da hospedagem do site",
+  "responsavel": "Celso",
+  "status": "Feito",
+  "frente": "Site",
+  "solicitado": "2026-12-09",
+  "entrega": "2026-12-10",
+  "feito_em": "2026-12-10T18:24:18Z"
+ },
+ {
+  "ordem": 16,
+  "item": "Google Meu Negócio",
+  "responsavel": "Evergreen · Bianca",
+  "status": "Em andamento",
+  "frente": "Tráfego",
+  "solicitado": "2026-12-09",
+  "entrega": "2026-12-11",
+  "feito_em": null
+ },
+ {
+  "ordem": 17,
+  "item": "Adicionar o calendário de social media",
+  "responsavel": "Bianca",
+  "status": "Feito",
+  "frente": "Social",
+  "solicitado": "2026-12-09",
+  "entrega": "2026-12-11",
+  "feito_em": "2026-12-11T18:11:57Z"
+ },
+ {
+  "ordem": 18,
+  "item": "Deletar a KingHost",
+  "responsavel": "Celso · Ludwig",
+  "status": "Em andamento",
+  "frente": "Site",
+  "solicitado": "2026-12-10",
+  "entrega": "2026-12-14",
+  "feito_em": null
+ },
+ {
+  "ordem": 19,
+  "item": "Auditoria do site e ajustes",
+  "responsavel": "Celso · Cecília",
+  "status": "Feito",
+  "frente": "SEO",
+  "solicitado": "2026-12-10",
+  "entrega": "2026-12-10",
+  "feito_em": "2026-12-10T14:07:23Z"
+ },
+ {
+  "ordem": 21,
+  "item": "Doctoralia: investir um valor pequeno só para aparecer e direcionar para o atendimento",
+  "responsavel": "Bianca · Dr. José",
+  "status": "Feito",
+  "frente": "RP",
+  "solicitado": "2026-12-10",
+  "entrega": "2026-12-11",
+  "feito_em": "2026-12-11T14:24:18Z"
+ },
+ {
+  "ordem": 22,
+  "item": "Configurar o e-mail contato@clinicadrjosecury.com.br para a Nadiessa",
+  "responsavel": "Ludwig",
+  "status": "Feito",
+  "frente": "SDR",
+  "solicitado": "2026-12-10",
+  "entrega": "2026-12-11",
+  "feito_em": "2026-12-11T14:20:00Z"
+ },
+ {
+  "ordem": 23,
+  "item": "Selecionar fotos para preencher mais o site",
+  "responsavel": "Bianca · Dr. José",
+  "status": "Feito",
+  "frente": "Site",
+  "solicitado": "2026-12-10",
+  "entrega": "2026-12-11",
+  "feito_em": "2026-12-11T01:20:00Z"
+ },
+ {
+  "ordem": 24,
+  "item": "Alterações no site",
+  "responsavel": "Bianca · Paula",
+  "status": "Feito",
+  "frente": "Social",
+  "solicitado": "2026-12-10",
+  "entrega": "2026-12-10",
+  "feito_em": "2026-12-11T01:20:00Z"
+ },
+ {
+  "ordem": 25,
+  "item": "Verificar com a Evergreen a informação do Facebook sobre posts cruzados",
+  "responsavel": "Bianca",
+  "status": "Feito",
+  "frente": "Social",
+  "solicitado": "2026-12-10",
+  "entrega": "2026-12-11",
+  "feito_em": "2026-12-11T18:40:24Z"
+ },
+ {
+  "ordem": 26,
+  "item": "Alterações no site",
+  "responsavel": "Celso",
+  "status": "Feito",
+  "frente": "Site",
+  "solicitado": "2026-12-11",
+  "entrega": "2026-12-11",
+  "feito_em": "2026-12-11T18:41:48Z"
+ },
+ {
+  "ordem": 27,
+  "item": "Dashboard da agência com o tagueamento da Meta",
+  "responsavel": "Evergreen",
+  "status": "Em andamento",
+  "frente": "Tráfego",
+  "solicitado": "2026-12-14",
+  "entrega": null,
+  "feito_em": null
+ },
+ {
+  "ordem": 28,
+  "item": "Atualizar o nosso dashboard em tempo real (Kommo automático)",
+  "responsavel": "Bianca",
+  "status": "Feito",
+  "frente": "SDR",
+  "solicitado": "2026-12-14",
+  "entrega": "2026-12-14",
+  "feito_em": "2026-12-14"
+ },
+ {
+  "ordem": 29,
+  "item": "Passar o acesso ao Kommo 100% para o Dr. (e-mail)",
+  "responsavel": "Bianca",
+  "status": "Não iniciado",
+  "frente": "SDR",
+  "solicitado": "2026-12-14",
+  "entrega": null,
+  "feito_em": null
+ },
+ {
+  "ordem": 30,
+  "item": "Pente fino no site",
+  "responsavel": "Bianca",
+  "status": "Não iniciado",
+  "frente": "Site",
+  "solicitado": "2026-12-14",
+  "entrega": null,
+  "feito_em": null
+ },
+ {
+  "ordem": 31,
+  "item": "Fazer relatório do Instagram",
+  "responsavel": "Bianca",
+  "status": "Não iniciado",
+  "frente": "Social",
+  "solicitado": "2026-12-14",
+  "entrega": null,
+  "feito_em": null
+ },
+ {
+  "ordem": 32,
+  "item": "Google Meu Negócio: deletar os outros perfis",
+  "responsavel": "Bianca",
+  "status": "Em andamento",
+  "frente": "Tráfego",
+  "solicitado": "2026-12-14",
+  "entrega": null,
+  "feito_em": null
+ },
+ {
+  "ordem": 33,
+  "item": "Google Meu Negócio: gerar o link de avaliação (levantar quem já comentou e o comentário já feito, para replicar)",
+  "responsavel": "Bianca",
+  "status": "Não iniciado",
+  "frente": "Tráfego",
+  "solicitado": "2026-12-14",
+  "entrega": null,
+  "feito_em": null
+ }
+]
