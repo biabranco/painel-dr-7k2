@@ -102,6 +102,8 @@ body.v-sdr #sdr{display:flex}
 .cb.x{background:none;color:var(--soft);padding:4px 8px}
 .cmsg{font-size:13px;color:var(--soft)}
 .ck{font:inherit;font-size:13px;border:1px solid #e6dfd5;border-radius:10px;padding:6px 10px;min-width:240px}
+
+.arq-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:12px}.arq-cols h4{margin:0 0 6px;font-size:13px;font-weight:600}.arq-cols ul{margin:0;padding:0;list-style:none;font-size:12.5px;line-height:1.45}.arq-cols li{margin-bottom:6px}
 #chk-ed{display:flex;flex-direction:column;gap:6px}
 #chk-ed[hidden]{display:none}
 .cer{display:grid;grid-template-columns:minmax(220px,3fr) minmax(110px,1.2fr) 110px 150px 140px 70px;gap:6px;align-items:center}
@@ -162,7 +164,7 @@ body.v-sdr #sdr{display:flex}
     <div class="cbar" id="chk-bar"></div>
     <div class="tw"><table><thead><tr><th>Solicitado em</th><th>Item</th><th>Responsável</th><th>Status</th><th>Entrega</th></tr></thead><tbody id="chk"></tbody></table></div>
     <div id="chk-ed" hidden></div>
-    <details><summary>Arquivo · itens feitos (<span id="arqn"></span>)</summary><ul class="l" id="arq" style="margin-top:8px"></ul></details>
+    <details><summary>Arquivo · itens feitos (<span id="arqn"></span>)</summary><div id="arq" class="arq-cols"></div></details>
   </section>
   
   <section id="social">
@@ -316,7 +318,13 @@ function checklist() {
   });
   const f = D.checklist.filter((r) => r.status === 'Feito'), ul = document.getElementById('arq'); ul.replaceChildren();
   document.getElementById('arqn').textContent = f.length;
-  f.forEach((r) => ul.append(el('li', null, '✓ ' + r.item + ' · ' + r.responsavel + (r.feito_em ? ' · feito em ' + dt(r.feito_em) : r.entrega ? ' · entrega ' + dt(r.entrega) : ''))));
+  const g = {}; f.forEach((r) => (r.responsavel || 'Sem responsável').split(/\s*·\s*/).forEach((p) => (g[p] = g[p] || []).push(r)));
+  const ord = ['Bianca', 'Dr. José', 'Celso', 'Evergreen'], pos = (p) => { const i = ord.indexOf(p); return i < 0 ? 99 : i; };
+  Object.keys(g).sort((a, b) => pos(a) - pos(b) || a.localeCompare(b)).forEach((p) => {
+    const col = el('div'), l = el('ul'); col.append(el('h4', null, p + ' (' + g[p].length + ')'));
+    g[p].sort((a, b) => String(b.feito_em || '').localeCompare(String(a.feito_em || ''))).forEach((r) => l.append(el('li', null, '✓ ' + r.item + (r.feito_em ? ' · ' + dt(r.feito_em) : ''))));
+    col.append(l); ul.append(col);
+  });
 }
 document.getElementById('per').onchange = (e) => { per = e.target.value; kpis(); mapa(); cirurgias(); };
 window.addEventListener('resize', () => { links(); cirurgias(); });
