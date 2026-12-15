@@ -303,11 +303,11 @@
   "ordem": 35,
   "item": "Após ficar com um único Google Meu Negócio, atualizar no Linktree e no site (aguardando o Google, ~19/12)",
   "responsavel": "Bianca",
-  "status": "Não iniciado",
+  "status": "Feito",
   "frente": "Site",
   "solicitado": "2026-12-15",
   "entrega": "2026-12-19",
-  "feito_em": null
+  "feito_em": "2026-12-15"
  },
  {
   "ordem": 36,
@@ -348,5 +348,25 @@
   "solicitado": "2026-12-15",
   "entrega": null,
   "feito_em": null
+ },
+ {
+  "ordem": 42,
+  "item": "Acrescentar mais assessoria de imprensa (material passado ao Celso)",
+  "responsavel": "Bianca",
+  "status": "Feito",
+  "frente": "RP",
+  "solicitado": "2026-12-15",
+  "entrega": null,
+  "feito_em": "2026-12-15"
+ },
+ {
+  "ordem": 43,
+  "item": "Acrescentar mais depoimentos (quem confiou) (material passado ao Celso)",
+  "responsavel": "Bianca",
+  "status": "Feito",
+  "frente": "Site",
+  "solicitado": "2026-12-15",
+  "entrega": null,
+  "feito_em": "2026-12-15"
  }
 ]
