@@ -161,13 +161,13 @@
  },
  {
   "ordem": 21,
-  "item": "Doctoralia: investir um valor pequeno só para aparecer e direcionar para o atendimento",
-  "responsavel": "Bianca · Dr. José",
-  "status": "Feito",
+  "item": "Ver planos da Doctoralia (valor pequeno só para aparecer e direcionar para o atendimento)",
+  "responsavel": "Bianca",
+  "status": "Em andamento",
   "frente": "RP",
-  "solicitado": "2026-12-10",
+  "solicitado": "2026-12-15",
   "entrega": "2026-12-11",
-  "feito_em": "2026-12-11T14:24:18Z"
+  "feito_em": null
  },
  {
   "ordem": 22,
@@ -221,7 +221,7 @@
  },
  {
   "ordem": 27,
-  "item": "Dashboard da agência com o tagueamento da Meta",
+  "item": "Atualizar o dashboard da agência + cirurgias não fechadas e fechadas + atualização das tags",
   "responsavel": "Evergreen",
   "status": "Em andamento",
   "frente": "Tráfego",
@@ -241,17 +241,17 @@
  },
  {
   "ordem": 29,
-  "item": "Passar o acesso ao Kommo 100% para o Dr. (e-mail)",
+  "item": "Pegar acesso ao Kommo",
   "responsavel": "Bianca",
-  "status": "Não iniciado",
+  "status": "Feito",
   "frente": "SDR",
   "solicitado": "2026-12-14",
-  "entrega": null,
-  "feito_em": null
+  "entrega": "2026-12-15",
+  "feito_em": "2026-12-15"
  },
  {
   "ordem": 30,
-  "item": "Pente fino no site",
+  "item": "Ver ajustes no site",
   "responsavel": "Bianca",
   "status": "Não iniciado",
   "frente": "Site",
@@ -271,7 +271,7 @@
  },
  {
   "ordem": 32,
-  "item": "Google Meu Negócio: deletar os outros perfis",
+  "item": "Cancelar o Google Meu Negócio antigo",
   "responsavel": "Bianca",
   "status": "Em andamento",
   "frente": "Tráfego",
@@ -281,11 +281,91 @@
  },
  {
   "ordem": 33,
-  "item": "Google Meu Negócio: gerar o link de avaliação (levantar quem já comentou e o comentário já feito, para replicar)",
+  "item": "Atualizar o novo Google Meu Negócio + comentários",
   "responsavel": "Bianca",
   "status": "Não iniciado",
   "frente": "Tráfego",
   "solicitado": "2026-12-14",
+  "entrega": null,
+  "feito_em": null
+ },
+ {
+  "ordem": 34,
+  "item": "Analisar a forma de abordagem da SDR",
+  "responsavel": "Bianca",
+  "status": "Não iniciado",
+  "frente": "SDR",
+  "solicitado": "2026-12-15",
+  "entrega": null,
+  "feito_em": null
+ },
+ {
+  "ordem": 35,
+  "item": "Após ficar com um único Google Meu Negócio, atualizar no Linktree e no site",
+  "responsavel": "Bianca",
+  "status": "Não iniciado",
+  "frente": "Site",
+  "solicitado": "2026-12-15",
+  "entrega": null,
+  "feito_em": null
+ },
+ {
+  "ordem": 36,
+  "item": "Acrescentar mais fotos no site",
+  "responsavel": "Bianca",
+  "status": "Não iniciado",
+  "frente": "Site",
+  "solicitado": "2026-12-15",
+  "entrega": null,
+  "feito_em": null
+ },
+ {
+  "ordem": 37,
+  "item": "Acrescentar mais assessoria de imprensa",
+  "responsavel": "Bianca",
+  "status": "Não iniciado",
+  "frente": "RP",
+  "solicitado": "2026-12-15",
+  "entrega": null,
+  "feito_em": null
+ },
+ {
+  "ordem": 38,
+  "item": "Acrescentar mais depoimentos (quem confiou)",
+  "responsavel": "Bianca",
+  "status": "Não iniciado",
+  "frente": "Site",
+  "solicitado": "2026-12-15",
+  "entrega": null,
+  "feito_em": null
+ },
+ {
+  "ordem": 39,
+  "item": "Ver IA igual à do Paolielo para o CRM",
+  "responsavel": "Bianca",
+  "status": "Não iniciado",
+  "frente": "SDR",
+  "solicitado": "2026-12-15",
+  "entrega": null,
+  "feito_em": null
+ },
+ {
+  "ordem": 40,
+  "item": "Ver hospedagem do site",
+  "responsavel": "Celso",
+  "status": "Não iniciado",
+  "frente": "Site",
+  "solicitado": "2026-12-15",
+  "entrega": null,
+  "feito_em": null
+ },
+ {
+  "ordem": 41,
+  "item": "Ver ajustes no site",
+  "responsavel": "Celso",
+  "status": "Não iniciado",
+  "frente": "Site",
+  "solicitado": "2026-12-15",
   "entrega": null,
   "feito_em": null
  }
