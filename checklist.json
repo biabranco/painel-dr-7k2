@@ -121,13 +121,13 @@
  },
  {
   "ordem": 16,
-  "item": "Google Meu Negócio",
+  "item": "Google Meu Negócio (perfil novo corrigido, aguardando o Google ~19/12)",
   "responsavel": "Evergreen · Bianca",
-  "status": "Em andamento",
+  "status": "Feito",
   "frente": "Tráfego",
   "solicitado": "2026-12-09",
   "entrega": "2026-12-11",
-  "feito_em": null
+  "feito_em": "2026-12-15"
  },
  {
   "ordem": 17,
