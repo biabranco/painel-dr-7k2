@@ -320,26 +320,6 @@
   "feito_em": "2026-12-15"
  },
  {
-  "ordem": 37,
-  "item": "Acrescentar mais assessoria de imprensa",
-  "responsavel": "Bianca",
-  "status": "Não iniciado",
-  "frente": "RP",
-  "solicitado": "2026-12-15",
-  "entrega": null,
-  "feito_em": null
- },
- {
-  "ordem": 38,
-  "item": "Acrescentar mais depoimentos (quem confiou)",
-  "responsavel": "Bianca",
-  "status": "Não iniciado",
-  "frente": "Site",
-  "solicitado": "2026-12-15",
-  "entrega": null,
-  "feito_em": null
- },
- {
   "ordem": 39,
   "item": "Ver IA igual à do Paolielo para o CRM",
   "responsavel": "Bianca",
@@ -361,12 +341,12 @@
  },
  {
   "ordem": 41,
-  "item": "Ver ajustes no site (análise enviada ao Celso)",
+  "item": "Ajustes do site: mais fotos, mais assessoria de imprensa, mais depoimentos (quem confiou) e os ajustes da análise",
   "responsavel": "Celso",
-  "status": "Feito",
+  "status": "Em andamento",
   "frente": "Site",
   "solicitado": "2026-12-15",
   "entrega": null,
-  "feito_em": "2026-12-15"
+  "feito_em": null
  }
 ]
