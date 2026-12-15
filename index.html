@@ -96,6 +96,18 @@ body.v-sdr #sdr{display:flex}
 .hb{display:grid;grid-template-columns:minmax(150px,34%) 1fr auto;gap:10px;align-items:center;font-size:13px;margin:6px 0}
 .hb .bar{height:18px}
 .sdr-ul{margin:0;padding-left:18px;line-height:1.7}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.cb{font:inherit;font-size:13px;border:1px solid #e6dfd5;background:var(--tint);color:var(--cafe);border-radius:10px;padding:6px 12px;cursor:pointer}
+.cb.on{background:var(--cafe);color:#fff;border-color:var(--cafe)}
+.cb.x{background:none;color:var(--soft);padding:4px 8px}
+.cmsg{font-size:13px;color:var(--soft)}
+.ck{font:inherit;font-size:13px;border:1px solid #e6dfd5;border-radius:10px;padding:6px 10px;min-width:240px}
+#chk-ed{display:flex;flex-direction:column;gap:6px}
+#chk-ed[hidden]{display:none}
+.cer{display:grid;grid-template-columns:minmax(220px,3fr) minmax(110px,1.2fr) 110px 150px 140px 70px;gap:6px;align-items:center}
+.cer.ch span{font-size:12px;color:var(--soft)}
+.cer input,.cer select{font:inherit;font-size:13px;border:1px solid #e6dfd5;border-radius:8px;padding:6px 8px;background:#fff;color:var(--cafe);width:100%;min-width:0}
+@media(max-width:800px){.cer{grid-template-columns:1fr 1fr}.cer input:first-child{grid-column:1/-1}.cer.ch{display:none}}
 </style>
 </head>
 <body>
@@ -147,7 +159,9 @@ body.v-sdr #sdr{display:flex}
 
   <section class="card" id="checklist">
     <h2>Checklist do Dr.</h2><p class="sub">Em ordem de entrega. Os itens feitos ficam no arquivo, logo abaixo.</p>
+    <div class="cbar" id="chk-bar"></div>
     <div class="tw"><table><thead><tr><th>Solicitado em</th><th>Item</th><th>Responsável</th><th>Status</th><th>Entrega</th></tr></thead><tbody id="chk"></tbody></table></div>
+    <div id="chk-ed" hidden></div>
     <details><summary>Arquivo · itens feitos (<span id="arqn"></span>)</summary><ul class="l" id="arq" style="margin-top:8px"></ul></details>
   </section>
   
@@ -307,6 +321,63 @@ function checklist() {
 document.getElementById('per').onchange = (e) => { per = e.target.value; kpis(); mapa(); cirurgias(); };
 window.addEventListener('resize', () => { links(); cirurgias(); });
 kpis(); mapa(); funil(); cirurgias(); checklist();
+const GH = 'https://api.github.com/repos/biabranco/painel-dr-7k2/contents/checklist.json';
+const ST = ['Não iniciado', 'Em andamento', 'Sem atualização', 'Feito'];
+const FR = ['Site', 'SEO', 'Social', 'Tráfego', 'SDR', 'RP'];
+let ed = null;
+const hoje = () => new Date().toLocaleDateString('sv-SE', {timeZone: 'America/Sao_Paulo'});
+const chkShow = (editing) => { document.getElementById('chk-ed').hidden = !editing; document.querySelector('#checklist .tw').hidden = editing; };
+function chkReload() { fetch('checklist.json?x=' + Date.now(), {cache: 'no-store'}).then((r) => r.ok ? r.json() : null).then((c) => { if (Array.isArray(c) && !ed) { D.checklist = c; checklist(); mapa(); } }).catch(() => {}); }
+function chkBar(msg) {
+  const b = document.getElementById('chk-bar'); b.replaceChildren();
+  const bt = (t, f, k) => { const x = el('button', k || 'cb', t); x.type = 'button'; x.onclick = f; b.append(x); return x; };
+  if (!ed) bt('Editar checklist', () => { ed = JSON.parse(JSON.stringify(D.checklist)); chkEd(); chkBar(); });
+  else {
+    bt('+ Adicionar item', () => { const o = Math.max(0, ...ed.map((x) => x.ordem || 0)) + 1; ed.unshift({ordem: o, item: '', responsavel: '', status: 'Não iniciado', frente: 'Site', solicitado: hoje(), entrega: null, feito_em: null}); chkEd(); });
+    bt('Salvar', chkSave, 'cb on');
+    bt('Cancelar', () => { ed = null; chkShow(false); chkBar(); });
+  }
+  if (msg) b.append(el('span', 'cmsg', msg));
+}
+function chkEd() {
+  const box = document.getElementById('chk-ed'); chkShow(true); box.replaceChildren();
+  const hd = el('div', 'cer ch'); ['Item', 'Responsável', 'Frente', 'Status', 'Entrega', ''].forEach((t) => hd.append(el('span', null, t))); box.append(hd);
+  ed.forEach((r, i) => {
+    const row = el('div', 'cer');
+    const inp = (k, ph) => { const x = document.createElement('input'); x.value = r[k] || ''; x.placeholder = ph; x.oninput = () => { r[k] = x.value; }; return x; };
+    const sel = (k, opts) => { const s = document.createElement('select'); const all = r[k] && !opts.includes(r[k]) ? opts.concat([r[k]]) : opts; all.forEach((o) => { const op = el('option', null, o); op.value = o; s.append(op); }); s.value = r[k] || opts[0]; s.onchange = () => { r[k] = s.value; if (k === 'status') r.feito_em = s.value === 'Feito' ? (r.feito_em || hoje()) : null; }; return s; };
+    const d = document.createElement('input'); d.type = 'date'; d.value = r.entrega ? String(r.entrega).slice(0, 10) : ''; d.onchange = () => { r.entrega = d.value || null; };
+    const del = el('button', 'cb x', 'Apagar'); del.type = 'button'; del.onclick = () => { if (confirm('Apagar "' + (r.item || 'item novo') + '"?')) { ed.splice(i, 1); chkEd(); } };
+    row.append(inp('item', 'Descrição do item'), inp('responsavel', 'Responsável'), sel('frente', FR), sel('status', ST), d, del);
+    box.append(row);
+  });
+}
+async function chkSave() {
+  if (ed.some((r) => !(r.item || '').trim())) { chkBar('Preencha a descrição de todos os itens.'); return; }
+  const tk = localStorage.getItem('gh_chk');
+  if (!tk) { chkKey(); return; }
+  chkBar('Salvando…');
+  const h = {Authorization: 'Bearer ' + tk, Accept: 'application/vnd.github+json'};
+  try {
+    const g = await fetch(GH + '?ref=main&x=' + Date.now(), {headers: h, cache: 'no-store'});
+    if (g.status === 401 || g.status === 403) { localStorage.removeItem('gh_chk'); chkKey('A chave não funcionou. Cole de novo:'); return; }
+    const sha = g.ok ? (await g.json()).sha : undefined;
+    ed.forEach((r) => { r.item = r.item.trim(); r.responsavel = (r.responsavel || '').trim(); });
+    const body = JSON.stringify(ed, null, 1) + '\n';
+    const p = await fetch(GH, {method: 'PUT', headers: h, body: JSON.stringify({message: 'Checklist editado pelo site', content: btoa(unescape(encodeURIComponent(body))), sha, branch: 'main'})});
+    if (p.status === 401 || p.status === 403) { localStorage.removeItem('gh_chk'); chkKey('A chave não tem permissão para salvar. Cole de novo:'); return; }
+    if (!p.ok) throw new Error('erro ' + p.status);
+    D.checklist = ed; ed = null; chkShow(false); checklist(); mapa(); chkBar('Salvo. Para quem abrir o link, aparece em cerca de 1 minuto.');
+  } catch (e) { chkBar('Não salvou (' + e.message + '). Tente de novo.'); }
+}
+function chkKey(msg) {
+  const b = document.getElementById('chk-bar'); b.replaceChildren();
+  const x = document.createElement('input'); x.type = 'password'; x.placeholder = 'Chave de edição'; x.className = 'ck'; x.autocomplete = 'off';
+  const ok = el('button', 'cb on', 'Guardar neste aparelho e salvar'); ok.type = 'button'; ok.onclick = () => { if (x.value.trim()) { localStorage.setItem('gh_chk', x.value.trim()); chkSave(); } };
+  const cc = el('button', 'cb', 'Voltar'); cc.type = 'button'; cc.onclick = () => chkBar();
+  b.append(el('span', 'cmsg', msg || 'Só na primeira vez neste aparelho, cole a chave de edição:'), x, ok, cc);
+}
+chkBar(); chkReload();
 
 function social() {
   const S = D.social; if (!S) return;
