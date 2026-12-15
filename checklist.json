@@ -253,11 +253,11 @@
   "ordem": 30,
   "item": "Ver ajustes no site",
   "responsavel": "Bianca",
-  "status": "Não iniciado",
+  "status": "Feito",
   "frente": "Site",
   "solicitado": "2026-12-14",
   "entrega": null,
-  "feito_em": null
+  "feito_em": "2026-12-15"
  },
  {
   "ordem": 31,
@@ -311,13 +311,13 @@
  },
  {
   "ordem": 36,
-  "item": "Acrescentar mais fotos no site",
+  "item": "Acrescentar mais fotos no site (doc de fotos enviado ao Celso)",
   "responsavel": "Bianca",
-  "status": "Não iniciado",
+  "status": "Feito",
   "frente": "Site",
   "solicitado": "2026-12-15",
   "entrega": null,
-  "feito_em": null
+  "feito_em": "2026-12-15"
  },
  {
   "ordem": 37,
@@ -351,13 +351,13 @@
  },
  {
   "ordem": 40,
-  "item": "Ver hospedagem do site",
+  "item": "Ver hospedagem do site (Hostinger com Cloudflare, SSL ok)",
   "responsavel": "Celso",
-  "status": "Não iniciado",
+  "status": "Feito",
   "frente": "Site",
   "solicitado": "2026-12-15",
   "entrega": null,
-  "feito_em": null
+  "feito_em": "2026-12-15"
  },
  {
   "ordem": 41,
