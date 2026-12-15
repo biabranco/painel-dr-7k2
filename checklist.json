@@ -161,13 +161,13 @@
  },
  {
   "ordem": 21,
-  "item": "Ver planos da Doctoralia (valor pequeno só para aparecer e direcionar para o atendimento)",
+  "item": "Ver planos da Doctoralia: proposta enviada ao Dr., aguardando o veredito dele",
   "responsavel": "Bianca",
-  "status": "Em andamento",
+  "status": "Feito",
   "frente": "RP",
   "solicitado": "2026-12-15",
   "entrega": "2026-12-11",
-  "feito_em": null
+  "feito_em": "2026-12-15"
  },
  {
   "ordem": 22,
@@ -271,23 +271,23 @@
  },
  {
   "ordem": 32,
-  "item": "Cancelar o Google Meu Negócio antigo",
+  "item": "Cancelar o Google Meu Negócio antigo (feito, aguardando os 5 dias do Google, ~19/12)",
   "responsavel": "Bianca",
-  "status": "Em andamento",
+  "status": "Feito",
   "frente": "Tráfego",
   "solicitado": "2026-12-14",
   "entrega": null,
-  "feito_em": null
+  "feito_em": "2026-12-15"
  },
  {
   "ordem": 33,
-  "item": "Atualizar o novo Google Meu Negócio + comentários",
+  "item": "Atualizar o novo Google Meu Negócio + comentários (feito, aguardando os 5 dias do Google, ~19/12)",
   "responsavel": "Bianca",
-  "status": "Não iniciado",
+  "status": "Feito",
   "frente": "Tráfego",
   "solicitado": "2026-12-14",
   "entrega": null,
-  "feito_em": null
+  "feito_em": "2026-12-15"
  },
  {
   "ordem": 34,
@@ -301,12 +301,12 @@
  },
  {
   "ordem": 35,
-  "item": "Após ficar com um único Google Meu Negócio, atualizar no Linktree e no site",
+  "item": "Após ficar com um único Google Meu Negócio, atualizar no Linktree e no site (aguardando o Google, ~19/12)",
   "responsavel": "Bianca",
   "status": "Não iniciado",
   "frente": "Site",
   "solicitado": "2026-12-15",
-  "entrega": null,
+  "entrega": "2026-12-19",
   "feito_em": null
  },
  {
