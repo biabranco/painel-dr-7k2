@@ -104,6 +104,7 @@ body.v-sdr #sdr{display:flex}
 .ck{font:inherit;font-size:13px;border:1px solid #e6dfd5;border-radius:10px;padding:6px 10px;min-width:240px}
 
 .arq-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:12px}.arq-cols h4{margin:0 0 6px;font-size:13px;font-weight:600}.arq-cols ul{margin:0;padding:0;list-style:none;font-size:12.5px;line-height:1.45}.arq-cols li{margin-bottom:6px}
+.bia-cols{margin-top:4px}.bia-sec ul li{margin-bottom:8px}.bia-sec label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:13.5px}.bia-sec input{margin-top:3px;accent-color:#2B201A}#bia-arq li{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#bia-arq .cb{font-size:11px;padding:2px 8px}
 #chk-ed{display:flex;flex-direction:column;gap:6px}
 #chk-ed[hidden]{display:none}
 .cer{display:grid;grid-template-columns:minmax(220px,3fr) minmax(110px,1.2fr) 110px 150px 140px 70px;gap:6px;align-items:center}
@@ -117,7 +118,7 @@ body.v-sdr #sdr{display:flex}
   <h1 id="topo">MARKETING DR. JOSÉ CURY</h1>
   <p class="upd">Atualizado em <span id="gerado"></span> · versão de consulta</p>
   <nav>
-    <a href="#topo">Início</a><a href="#indicadores">Indicadores</a><a href="#mapa">Mapa das frentes</a><a href="#funil">Funil de leads</a><a href="#cirurgias">Cirurgias</a><a href="#midia">Mídia paga</a><a href="#checklist">Checklist do Dr.</a><a class="sm" id="smbtn">Social media</a> <a class="sm" id="sdrbtn">Relatório SDR</a>
+    <a href="#topo">Início</a><a href="#indicadores">Indicadores</a><a href="#mapa">Mapa das frentes</a><a href="#funil">Funil de leads</a><a href="#cirurgias">Cirurgias</a><a href="#midia">Mídia paga</a><a href="#checklist">Checklist do Dr.</a><a href="#bianca">Checklist Bianca</a><a class="sm" id="smbtn">Social media</a> <a class="sm" id="sdrbtn">Relatório SDR</a>
     <select id="per" aria-label="Período">
       <option value="dez">Dezembro (até 16/12)</option><option value="30d">Últimos 30 dias</option><option value="nov">Novembro</option><option value="out">Outubro</option>
     </select>
@@ -132,7 +133,7 @@ body.v-sdr #sdr{display:flex}
 
   <section class="card" id="mapa">
     <h2>Mapa do ecossistema</h2>
-    <div class="hub"><a class="node dark" href="#checklist"><b>Dr. José</b></a><div class="vline"></div><div class="node" id="bia"><b>Bianca</b> · head de marketing</div></div>
+    <div class="hub"><a class="node dark" href="#checklist"><b>Dr. José</b></a><div class="vline"></div><a class="node" id="bia" href="#bianca" style="text-decoration:none;color:inherit"><b>Bianca</b> · head de marketing</a></div>
     <div class="map" id="map"></div>
   </section>
 
@@ -166,6 +167,13 @@ body.v-sdr #sdr{display:flex}
     <div id="chk-ed" hidden></div>
     <details><summary>Arquivo · itens feitos (<span id="arqn"></span>)</summary><div id="arq" class="arq-cols"></div></details>
   </section>
+  <section class="card" id="bianca">
+    <h2>Checklist Bianca</h2><p class="sub">Prioridades e pendências da Bianca · <span id="bia-n"></span>. Marque o que fez e clique em Salvar.</p>
+    <div class="cbar" id="bia-bar"></div>
+    <div id="bia-list" class="arq-cols bia-cols"></div>
+    <details><summary>Feitos (<span id="bia-arqn"></span>)</summary><ul class="l" id="bia-arq" style="margin-top:8px"></ul></details>
+  </section>
+
   
   <section id="social">
     <div><h2 class="h2t">SOCIAL MEDIA</h2><p class="sub" style="text-align:center">Desde 10/11, quando a Paula entrou · levantamento de 11/12</p></div>
@@ -386,6 +394,69 @@ function chkKey(msg) {
   b.append(el('span', 'cmsg', msg || 'Só na primeira vez neste aparelho, cole a chave de edição:'), x, ok, cc);
 }
 chkBar(); chkReload();
+// ---- Checklist Bianca (bianca.json no repo) ----
+const GHB = 'https://api.github.com/repos/biabranco/painel-dr-7k2/contents/bianca.json';
+let BIA = [], biaSujo = false;
+const biaSecs = () => [...new Set(BIA.map((r) => r.secao))];
+function bia(msg) {
+  const box = document.getElementById('bia-list'), arq = document.getElementById('bia-arq'), bar = document.getElementById('bia-bar');
+  box.replaceChildren(); arq.replaceChildren(); bar.replaceChildren();
+  const abertos = BIA.filter((r) => !r.feito), feitos = BIA.filter((r) => r.feito);
+  document.getElementById('bia-n').textContent = abertos.length + ' em aberto';
+  biaSecs().forEach((s) => {
+    const its = abertos.filter((r) => r.secao === s); if (!its.length) return;
+    const col = el('div', 'bia-sec'); col.append(el('h4', null, s + ' (' + its.length + ')'));
+    const ul = el('ul');
+    its.forEach((r) => {
+      const li = el('li'), lb = el('label'), cx = el('input'); cx.type = 'checkbox';
+      cx.onchange = () => { r.feito = true; r.feito_em = hoje(); biaSujo = true; bia(); };
+      lb.append(cx, el('span', null, r.item)); li.append(lb); ul.append(li);
+    });
+    col.append(ul); box.append(col);
+  });
+  document.getElementById('bia-arqn').textContent = feitos.length;
+  feitos.sort((a, b) => String(b.feito_em || '').localeCompare(String(a.feito_em || ''))).forEach((r) => {
+    const li = el('li'), u = el('button', 'cb x', 'Desfazer'); u.type = 'button';
+    u.onclick = () => { r.feito = false; r.feito_em = null; biaSujo = true; bia(); };
+    li.append(el('span', null, '✓ ' + r.item + ' · ' + r.secao + (r.feito_em ? ' · ' + dt(r.feito_em) : '') + ' '), u); arq.append(li);
+  });
+  const bt = (t, f, c) => { const b = el('button', c || 'cb', t); b.type = 'button'; b.onclick = f; bar.append(b); };
+  bt('+ Adicionar item', () => {
+    bar.replaceChildren();
+    const x = el('input'); x.className = 'ck'; x.placeholder = 'Nova pendência'; x.style.minWidth = '260px';
+    const s = el('select'); s.className = 'ck'; biaSecs().forEach((v) => s.append(new Option(v, v)));
+    const ok = el('button', 'cb on', 'Adicionar'); ok.type = 'button';
+    ok.onclick = () => { if (!x.value.trim()) return; BIA.push({id: Math.max(0, ...BIA.map((r) => r.id || 0)) + 1, secao: s.value, item: x.value.trim(), feito: false, feito_em: null, criado: hoje()}); biaSujo = true; bia(); };
+    const cc = el('button', 'cb', 'Voltar'); cc.type = 'button'; cc.onclick = () => bia();
+    bar.append(x, s, ok, cc); x.focus();
+  });
+  if (biaSujo) { bt('Salvar', biaSave, 'cb on'); bt('Cancelar', () => { biaSujo = false; biaLoad(); }); }
+  if (msg) bar.append(el('span', 'cmsg', msg));
+}
+function biaKey(msg) {
+  const bar = document.getElementById('bia-bar'); bar.replaceChildren();
+  const x = document.createElement('input'); x.type = 'password'; x.placeholder = 'Chave de edição'; x.className = 'ck'; x.autocomplete = 'off';
+  const ok = el('button', 'cb on', 'Guardar neste aparelho e salvar'); ok.type = 'button'; ok.onclick = () => { if (x.value.trim()) { localStorage.setItem('gh_chk', x.value.trim()); biaSave(); } };
+  const cc = el('button', 'cb', 'Voltar'); cc.type = 'button'; cc.onclick = () => bia();
+  bar.append(el('span', 'cmsg', msg || 'Só na primeira vez neste aparelho, cole a chave de edição (a mesma do checklist do Dr.):'), x, ok, cc);
+}
+async function biaSave() {
+  const tk = localStorage.getItem('gh_chk'); if (!tk) { biaKey(); return; }
+  bia('Salvando…');
+  const H = {Authorization: 'Bearer ' + tk, Accept: 'application/vnd.github+json'};
+  try {
+    const g = await fetch(GHB + '?ref=main&x=' + Date.now(), {headers: H, cache: 'no-store'});
+    if (g.status === 401 || g.status === 403) { localStorage.removeItem('gh_chk'); biaKey('A chave não funcionou. Cole de novo:'); return; }
+    const sha = g.ok ? (await g.json()).sha : undefined;
+    const txt = JSON.stringify(BIA, null, 1) + '\n', b64 = btoa(String.fromCharCode(...new TextEncoder().encode(txt)));
+    const p = await fetch(GHB, {method: 'PUT', headers: H, body: JSON.stringify({message: 'Checklist Bianca: atualização pelo site', content: b64, sha, branch: 'main'})});
+    if (p.status === 401 || p.status === 403) { localStorage.removeItem('gh_chk'); biaKey('A chave não tem permissão para salvar. Cole de novo:'); return; }
+    if (!p.ok) throw new Error('erro ' + p.status);
+    biaSujo = false; bia('Salvo.');
+  } catch (e) { bia('Não salvou (' + e.message + '). Tente de novo.'); }
+}
+function biaLoad() { fetch('bianca.json?x=' + Date.now(), {cache: 'no-store'}).then((r) => r.ok ? r.json() : []).then((c) => { if (!biaSujo) { BIA = Array.isArray(c) ? c : []; bia(); } }).catch(() => bia()); }
+biaLoad();
 
 function social() {
   const S = D.social; if (!S) return;
