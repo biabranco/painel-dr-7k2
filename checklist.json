@@ -141,7 +141,7 @@
  },
  {
   "ordem": 18,
-  "item": "Deletar a KingHost",
+  "item": "KingHost: transferir o que resta (e-mails etc.) para a Hostinger e cancelar",
   "responsavel": "Celso · Ludwig",
   "status": "Em andamento",
   "frente": "Site",
@@ -161,7 +161,7 @@
  },
  {
   "ordem": 21,
-  "item": "Ver planos da Doctoralia: proposta enviada ao Dr., aguardando o veredito dele",
+  "item": "Doctoralia: seguir sem plano pago",
   "responsavel": "Bianca",
   "status": "Feito",
   "frente": "RP",
@@ -303,11 +303,11 @@
   "ordem": 35,
   "item": "Após ficar com um único Google Meu Negócio, atualizar no Linktree e no site (aguardando o Google, ~19/12)",
   "responsavel": "Bianca",
-  "status": "Feito",
+  "status": "Em andamento",
   "frente": "Site",
   "solicitado": "2026-12-15",
   "entrega": "2026-12-19",
-  "feito_em": "2026-12-15"
+  "feito_em": null
  },
  {
   "ordem": 36,
@@ -323,7 +323,7 @@
   "ordem": 39,
   "item": "Ver IA igual à do Paolielo para o CRM",
   "responsavel": "Bianca",
-  "status": "Não iniciado",
+  "status": "Em andamento",
   "frente": "SDR",
   "solicitado": "2026-12-15",
   "entrega": null,
@@ -368,5 +368,15 @@
   "solicitado": "2026-12-15",
   "entrega": null,
   "feito_em": "2026-12-15"
+ },
+ {
+  "ordem": 44,
+  "item": "Desenhar o playbook de atendimento da SDR",
+  "responsavel": "Bianca",
+  "status": "Em andamento",
+  "frente": "SDR",
+  "solicitado": "2026-12-16",
+  "entrega": null,
+  "feito_em": null
  }
 ]
