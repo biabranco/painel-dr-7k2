@@ -376,22 +376,22 @@ async function chkSave() {
   const h = {Authorization: 'Bearer ' + tk, Accept: 'application/vnd.github+json'};
   try {
     const g = await fetch(GH + '?ref=main&x=' + Date.now(), {headers: h, cache: 'no-store'});
-    if (g.status === 401 || g.status === 403) { localStorage.removeItem('gh_chk'); chkKey('A chave não funcionou. Cole de novo:'); return; }
+    if (g.status === 401 || g.status === 403) { localStorage.removeItem('gh_chk'); chkKey('Digite a senha de novo:'); return; }
     const sha = g.ok ? (await g.json()).sha : undefined;
     ed.forEach((r) => { r.item = r.item.trim(); r.responsavel = (r.responsavel || '').trim(); });
     const body = JSON.stringify(ed, null, 1) + '\n';
     const p = await fetch(GH, {method: 'PUT', headers: h, body: JSON.stringify({message: 'Checklist editado pelo site', content: btoa(unescape(encodeURIComponent(body))), sha, branch: 'main'})});
-    if (p.status === 401 || p.status === 403) { localStorage.removeItem('gh_chk'); chkKey('A chave não tem permissão para salvar. Cole de novo:'); return; }
+    if (p.status === 401 || p.status === 403) { localStorage.removeItem('gh_chk'); chkKey('Digite a senha de novo:'); return; }
     if (!p.ok) throw new Error('erro ' + p.status);
     D.checklist = ed; ed = null; chkShow(false); checklist(); mapa(); chkBar('Salvo. Para quem abrir o link, aparece em cerca de 1 minuto.');
   } catch (e) { chkBar('Não salvou (' + e.message + '). Tente de novo.'); }
 }
 function chkKey(msg) {
   const b = document.getElementById('chk-bar'); b.replaceChildren();
-  const x = document.createElement('input'); x.type = 'password'; x.placeholder = 'Chave de edição'; x.className = 'ck'; x.autocomplete = 'off';
-  const ok = el('button', 'cb on', 'Guardar neste aparelho e salvar'); ok.type = 'button'; ok.onclick = () => { if (x.value.trim()) { localStorage.setItem('gh_chk', x.value.trim()); chkSave(); } };
+  const x = document.createElement('input'); x.type = 'password'; x.placeholder = 'Senha'; x.className = 'ck'; x.autocomplete = 'off';
+  const ok = el('button', 'cb on', 'Salvar'); ok.type = 'button'; ok.onclick = async () => { const k = await kSenha(x.value.trim()); if (k) { localStorage.setItem('gh_chk', k); chkSave(); } else { x.value = ''; x.placeholder = 'Senha errada'; } };
   const cc = el('button', 'cb', 'Voltar'); cc.type = 'button'; cc.onclick = () => chkBar();
-  b.append(el('span', 'cmsg', msg || 'Só na primeira vez neste aparelho, cole a chave de edição:'), x, ok, cc);
+  b.append(el('span', 'cmsg', msg || 'Digite a senha para salvar:'), x, ok, cc);
 }
 chkBar(); chkReload();
 // ---- Checklist Bianca (bianca.json no repo) ----
@@ -435,10 +435,10 @@ function bia(msg) {
 }
 function biaKey(msg) {
   const bar = document.getElementById('bia-bar'); bar.replaceChildren();
-  const x = document.createElement('input'); x.type = 'password'; x.placeholder = 'Chave de edição'; x.className = 'ck'; x.autocomplete = 'off';
-  const ok = el('button', 'cb on', 'Guardar neste aparelho e salvar'); ok.type = 'button'; ok.onclick = () => { if (x.value.trim()) { localStorage.setItem('gh_chk', x.value.trim()); biaSave(); } };
+  const x = document.createElement('input'); x.type = 'password'; x.placeholder = 'Senha'; x.className = 'ck'; x.autocomplete = 'off';
+  const ok = el('button', 'cb on', 'Salvar'); ok.type = 'button'; ok.onclick = async () => { const k = await kSenha(x.value.trim()); if (k) { localStorage.setItem('gh_chk', k); biaSave(); } else { x.value = ''; x.placeholder = 'Senha errada'; } };
   const cc = el('button', 'cb', 'Voltar'); cc.type = 'button'; cc.onclick = () => bia();
-  bar.append(el('span', 'cmsg', msg || 'Só na primeira vez neste aparelho, cole a chave de edição (a mesma do checklist do Dr.):'), x, ok, cc);
+  bar.append(el('span', 'cmsg', msg || 'Digite a senha para salvar:'), x, ok, cc);
 }
 async function biaSave() {
   const tk = localStorage.getItem('gh_chk'); if (!tk) { biaKey(); return; }
@@ -446,11 +446,11 @@ async function biaSave() {
   const H = {Authorization: 'Bearer ' + tk, Accept: 'application/vnd.github+json'};
   try {
     const g = await fetch(GHB + '?ref=main&x=' + Date.now(), {headers: H, cache: 'no-store'});
-    if (g.status === 401 || g.status === 403) { localStorage.removeItem('gh_chk'); biaKey('A chave não funcionou. Cole de novo:'); return; }
+    if (g.status === 401 || g.status === 403) { localStorage.removeItem('gh_chk'); biaKey('Digite a senha de novo:'); return; }
     const sha = g.ok ? (await g.json()).sha : undefined;
     const txt = JSON.stringify(BIA, null, 1) + '\n', b64 = btoa(String.fromCharCode(...new TextEncoder().encode(txt)));
     const p = await fetch(GHB, {method: 'PUT', headers: H, body: JSON.stringify({message: 'Checklist Bianca: atualização pelo site', content: b64, sha, branch: 'main'})});
-    if (p.status === 401 || p.status === 403) { localStorage.removeItem('gh_chk'); biaKey('A chave não tem permissão para salvar. Cole de novo:'); return; }
+    if (p.status === 401 || p.status === 403) { localStorage.removeItem('gh_chk'); biaKey('Digite a senha de novo:'); return; }
     if (!p.ok) throw new Error('erro ' + p.status);
     biaSujo = false; bia('Salvo.');
   } catch (e) { bia('Não salvou (' + e.message + '). Tente de novo.'); }
@@ -466,7 +466,10 @@ let kUlt = null, kRodando = false;
 const kMsg = (t) => { document.getElementById('kmsg').textContent = t || ''; };
 const b64e = (u) => btoa(String.fromCharCode(...new Uint8Array(u)));
 const b64d = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-async function kCh(salt) { const m = await crypto.subtle.importKey('raw', new TextEncoder().encode(KFR), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256'}, m, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']); }
+async function kSenha(v) { if (!/^\d{4}$/.test(v)) return v || null; try { const j = await (await fetch('kedit.json?x=' + Date.now(), {cache: 'no-store'})).json(); const k = await kCh(b64d(j.salt), 'pin-' + v); return new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64d(j.iv)}, k, b64d(j.ct))); } catch (e) { return null; } }
+async function kCifra(txt, pass) { const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)); const ct = await crypto.subtle.encrypt({name: 'AES-GCM', iv}, await kCh(salt, pass), new TextEncoder().encode(txt)); return JSON.stringify({salt: b64e(salt), iv: b64e(iv), ct: b64e(ct)}) + '\n'; }
+async function kGrava(url, body, ed, msg) { const H = {Authorization: 'Bearer ' + ed, Accept: 'application/vnd.github+json'}; const g = await fetch(url + '?ref=main&x=' + Date.now(), {headers: H, cache: 'no-store'}); const sha = g.ok ? (await g.json()).sha : undefined; const p = await fetch(url, {method: 'PUT', headers: H, body: JSON.stringify({message: msg, content: btoa(body), sha, branch: 'main'})}); if (!p.ok) throw new Error('erro ' + p.status); }
+async function kCh(salt, pass) { const m = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass || KFR), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256'}, m, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']); }
 async function kTok() { try { const j = await (await fetch('kbtn.json?x=' + Date.now(), {cache: 'no-store'})).json(); const k = await kCh(b64d(j.salt)); return new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64d(j.iv)}, k, b64d(j.ct))); } catch (e) { return null; } }
 async function kUltima() { try { const c = await (await fetch('atualizado.json?x=' + Date.now(), {cache: 'no-store'})).json(); const d = new Date(c.em); return isNaN(d) ? null : d; } catch (e) { return null; } }
 async function kEspera() {
@@ -502,30 +505,26 @@ async function kPedir(auto) {
 }
 function kConfig() {
   const s = document.getElementById('kmsg'); s.replaceChildren();
-  const x = document.createElement('input'); x.type = 'password'; x.placeholder = 'Chave só do botão (github_pat_…)'; x.className = 'ck'; x.autocomplete = 'off';
-  const y = document.createElement('input'); y.type = 'password'; y.placeholder = 'Chave de edição do checklist'; y.className = 'ck'; y.autocomplete = 'off';
-  const ok = el('button', 'cb on', 'Salvar botão sem senha'); ok.type = 'button';
+  const inp = (ph) => { const x = document.createElement('input'); x.type = 'password'; x.placeholder = ph; x.className = 'ck'; x.autocomplete = 'off'; return x; };
+  const x = inp('Chave Botao Kommo'), y = inp('Chave de edição'), z = inp('Senha nova (ex.: 0707)');
+  const ok = el('button', 'cb on', 'Salvar'); ok.type = 'button';
   ok.onclick = async () => {
-    const tk = x.value.trim(), ed = y.value.trim() || localStorage.getItem('gh_chk');
-    if (!tk || !ed) { kMsg('Preencha as chaves.'); return; }
+    const bt = x.value.trim(), ed = y.value.trim(), pin = z.value.trim();
+    if (!ed || !/^\d{4}$/.test(pin)) { kMsg('Preencha a chave de edição e uma senha de 4 números.'); return; }
     try {
-      const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
-      const ct = await crypto.subtle.encrypt({name: 'AES-GCM', iv}, await kCh(salt), new TextEncoder().encode(tk));
-      const H = {Authorization: 'Bearer ' + ed, Accept: 'application/vnd.github+json'};
-      const g = await fetch(GHK + '?ref=main&x=' + Date.now(), {headers: H, cache: 'no-store'});
-      const sha = g.ok ? (await g.json()).sha : undefined;
-      const body = JSON.stringify({salt: b64e(salt), iv: b64e(iv), ct: b64e(ct)}) + '\n';
-      const p = await fetch(GHK, {method: 'PUT', headers: H, body: JSON.stringify({message: 'Botão Kommo sem senha', content: btoa(body), sha, branch: 'main'})});
-      if (!p.ok) throw new Error('erro ' + p.status);
-      if (y.value.trim()) localStorage.setItem('gh_chk', y.value.trim());
-      history.replaceState(null, '', location.pathname); kMsg('Pronto: o botão agora funciona sem senha, para todo mundo.');
-    } catch (e) { kMsg('Não salvou (' + e.message + ').'); }
+      if (bt) await kGrava(GHK, await kCifra(bt, KFR), ed, 'Botão Kommo sem senha');
+      await kGrava(GHK.replace('kbtn.json', 'kedit.json'), await kCifra(ed, 'pin-' + pin), ed, 'Senha de edição do site');
+      localStorage.setItem('gh_chk', ed);
+      history.replaceState(null, '', location.pathname); kMsg('Pronto. Botão do Kommo sem senha, e para salvar checklist a senha é ' + pin + '.');
+    } catch (e) { kMsg('Não salvou (' + e.message + '). Confira se a chave de edição pode editar o repositório.'); }
   };
-  s.append(' Configurar botão sem senha: ', x, localStorage.getItem('gh_chk') ? '' : y, ok);
+  s.append(' Configurar: ', x, y, z, ok);
 }
 document.getElementById('kup').onclick = () => kPedir(false);
 async function kVer() { kUlt = await kUltima(); if (!kUlt || Date.now() - kUlt.getTime() > 30 * 60 * 1000) kPedir(true); }
-if (location.hash === '#config-kommo') kConfig(); else { kVer(); setInterval(kVer, 5 * 60 * 1000); }
+const kHash = () => { if (location.hash === '#config-kommo') { kConfig(); return true; } return false; };
+window.addEventListener('hashchange', kHash);
+if (kHash()) {} else { kVer(); setInterval(kVer, 5 * 60 * 1000); }
 
 function social() {
   const S = D.social; if (!S) return;
