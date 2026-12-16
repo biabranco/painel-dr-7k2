@@ -378,5 +378,15 @@
   "solicitado": "2026-12-16",
   "entrega": null,
   "feito_em": null
+ },
+ {
+  "ordem": 45,
+  "item": "PDF de atendimento (comercial, com antes e depois)",
+  "responsavel": "Bianca",
+  "status": "Feito",
+  "frente": "SDR",
+  "solicitado": "2026-12-16",
+  "entrega": null,
+  "feito_em": "2026-12-16"
  }
 ]
