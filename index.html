@@ -423,7 +423,7 @@ async function kPedir(auto) {
       if (r.ok) { await kEspera(); kRodando = false; return; }
     }
     const tk = localStorage.getItem('gh_chk');
-    if (!tk) { kMsg(auto ? '' : 'Não deu para atualizar agora. Avise a Bianca.'); kRodando = false; return; }
+    if (!tk) { kRodando = false; if (auto) kMsg(''); else kPin(); return; }
     const H = {Authorization: 'Bearer ' + tk, Accept: 'application/vnd.github+json'};
     kMsg('Atualizando com o Kommo… leva uns 2 minutos.');
     const g = await fetch(GHP + '?ref=main&x=' + Date.now(), {headers: H, cache: 'no-store'});
@@ -433,6 +433,13 @@ async function kPedir(auto) {
     await kEspera();
   } catch (e) { kMsg('Não deu para atualizar agora (' + e.message + ').'); }
   kRodando = false;
+}
+function kPin() {
+  const s = document.getElementById('kmsg'); s.replaceChildren();
+  const x = document.createElement('input'); x.type = 'password'; x.inputMode = 'numeric'; x.placeholder = 'Senha'; x.className = 'ck'; x.autocomplete = 'off';
+  const ok = el('button', 'cb on', 'OK'); ok.type = 'button';
+  ok.onclick = async () => { const k = await kSenha(x.value.trim()); if (k) { localStorage.setItem('gh_chk', k); kPedir(false); } else { x.value = ''; x.placeholder = 'Senha errada'; } };
+  s.append(' Digite a senha (só na primeira vez neste aparelho): ', x, ok);
 }
 function kConfig() {
   const s = document.getElementById('kmsg'); s.replaceChildren();
