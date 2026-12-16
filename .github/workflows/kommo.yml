@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: '13,43 * * * *'   # a cada 30 minutos (fora da hora cheia, que o GitHub costuma pular)
   workflow_dispatch:          # botão "Run workflow" para atualizar na hora
+  push:                       # botão "Atualizar Kommo" do site grava pedido.json
+    branches: [main]
+    paths: ['pedido.json', 'checklist.json', 'bianca.json']
 
 permissions:
   contents: write
