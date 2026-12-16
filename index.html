@@ -116,7 +116,7 @@ body.v-sdr #sdr{display:flex}
 <body>
 <div class="wrap">
   <h1 id="topo">MARKETING DR. JOSÉ CURY</h1>
-  <p class="upd">Atualizado em <span id="gerado"></span> · versão de consulta</p>
+  <p class="upd">Atualizado em <span id="gerado"></span> · <button class="cb" id="kup" type="button" style="font-size:12px;padding:3px 10px">Atualizar Kommo</button> <span id="kmsg"></span></p>
   <nav>
     <a href="#topo">Início</a><a href="#indicadores">Indicadores</a><a href="#mapa">Mapa das frentes</a><a href="#funil">Funil de leads</a><a href="#cirurgias">Cirurgias</a><a href="#midia">Mídia paga</a><a href="#checklist">Checklist do Dr.</a><a href="#bianca">Checklist Bianca</a><a class="sm" id="smbtn">Social media</a> <a class="sm" id="sdrbtn">Relatório SDR</a>
     <select id="per" aria-label="Período">
@@ -457,6 +457,44 @@ async function biaSave() {
 }
 function biaLoad() { fetch('bianca.json?x=' + Date.now(), {cache: 'no-store'}).then((r) => r.ok ? r.json() : []).then((c) => { if (!biaSujo) { BIA = Array.isArray(c) ? c : []; bia(); } }).catch(() => bia()); }
 biaLoad();
+// ---- Atualizar Kommo: grava pedido.json, que dispara o robô no GitHub ----
+const GHP = 'https://api.github.com/repos/biabranco/painel-dr-7k2/contents/pedido.json';
+let kUlt = null, kRodando = false;
+const kMsg = (t) => { document.getElementById('kmsg').textContent = t || ''; };
+async function kUltima() { try { const c = await (await fetch('atualizado.json?x=' + Date.now(), {cache: 'no-store'})).json(); const d = new Date(c.em); return isNaN(d) ? null : d; } catch (e) { return null; } }
+function kChave() {
+  const s = document.getElementById('kmsg'); s.replaceChildren();
+  const x = document.createElement('input'); x.type = 'password'; x.placeholder = 'Chave de edição'; x.className = 'ck'; x.autocomplete = 'off';
+  const ok = el('button', 'cb on', 'Guardar e atualizar'); ok.type = 'button'; ok.onclick = () => { if (x.value.trim()) { localStorage.setItem('gh_chk', x.value.trim()); kPedir(false); } };
+  s.append(' Cole a chave de edição (a mesma do checklist), só na primeira vez neste aparelho: ', x, ok);
+}
+async function kPedir(auto) {
+  if (kRodando) return;
+  const tk = localStorage.getItem('gh_chk');
+  if (!tk) { if (!auto) kChave(); return; }
+  kRodando = true;
+  const H = {Authorization: 'Bearer ' + tk, Accept: 'application/vnd.github+json'};
+  kMsg('Atualizando com o Kommo… leva uns 2 minutos.');
+  try {
+    const g = await fetch(GHP + '?ref=main&x=' + Date.now(), {headers: H, cache: 'no-store'});
+    if (g.status === 401) { localStorage.removeItem('gh_chk'); kRodando = false; kMsg('A chave não funcionou.'); return; }
+    const sha = g.ok ? (await g.json()).sha : undefined;
+    const b64 = btoa(JSON.stringify({pedido: new Date().toISOString()}) + '\n');
+    const p = await fetch(GHP, {method: 'PUT', headers: H, body: JSON.stringify({message: 'Pedido de atualização do Kommo pelo site', content: b64, sha, branch: 'main'})});
+    if (!p.ok) throw new Error('erro ' + p.status);
+    const antes = kUlt ? kUlt.getTime() : 0;
+    for (let i = 0; i < 30; i++) {
+      await new Promise((r) => setTimeout(r, 10000));
+      const d = await kUltima();
+      if (d && d.getTime() > antes) { kMsg('Atualizado. Recarregando…'); setTimeout(() => location.reload(), 1500); return; }
+    }
+    kMsg('O GitHub ainda está processando. Recarregue a página em alguns minutos.');
+  } catch (e) { kMsg('Não deu para atualizar agora (' + e.message + ').'); }
+  kRodando = false;
+}
+document.getElementById('kup').onclick = () => kPedir(false);
+async function kVer() { kUlt = await kUltima(); if (!kUlt || Date.now() - kUlt.getTime() > 30 * 60 * 1000) kPedir(true); }
+kVer(); setInterval(kVer, 5 * 60 * 1000);
 
 function social() {
   const S = D.social; if (!S) return;
