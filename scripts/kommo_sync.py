@@ -18,9 +18,11 @@ TOKEN = os.environ.get('KOMMO_TOKEN', '').strip()
 PIPE = 14677151
 ETAPAS = {
     'kommo_entrada': 113405211, 'kommo_frio': 113844751, 'kommo_morno': 114265663, 'kommo_quente': 113841559,
-    'kommo_agendada': 113405215, 'kommo_standby': 115210739, 'kommo_desq': 114265671, 'kommo_cancelado': 114265675,
+    'kommo_agendada': 113405215, 'kommo_standby': 115210739, 'kommo_realizada': 113405219, 'kommo_cir_nao': 113405223,
+    'kommo_cir_fechada': 113841235, 'kommo_desq': 114265671, 'kommo_cancelado': 114265675,
 }
-ATIVAS = ['kommo_entrada', 'kommo_frio', 'kommo_morno', 'kommo_quente', 'kommo_agendada', 'kommo_standby', 'kommo_cancelado']
+ATIVAS = ['kommo_entrada', 'kommo_frio', 'kommo_morno', 'kommo_quente', 'kommo_agendada', 'kommo_standby', 'kommo_realizada',
+          'kommo_cir_nao', 'kommo_cir_fechada', 'kommo_cancelado']
 ORIGENS = ['Formulário da página', 'WhatsApp direto', 'Brazilian Body', 'Meta Ads']
 IGNORAR = {75885728}  # conversa interna (Thales), fora das contas
 INICIO = dt.datetime(2026, 12, 1, tzinfo=dt.timezone(dt.timedelta(hours=-3)))
