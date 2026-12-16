@@ -457,44 +457,75 @@ async function biaSave() {
 }
 function biaLoad() { fetch('bianca.json?x=' + Date.now(), {cache: 'no-store'}).then((r) => r.ok ? r.json() : []).then((c) => { if (!biaSujo) { BIA = Array.isArray(c) ? c : []; bia(); } }).catch(() => bia()); }
 biaLoad();
-// ---- Atualizar Kommo: grava pedido.json, que dispara o robô no GitHub ----
+// ---- Atualizar Kommo: dispara o robô no GitHub, sem senha (chave só de Actions guardada cifrada em kbtn.json) ----
 const GHP = 'https://api.github.com/repos/biabranco/painel-dr-7k2/contents/pedido.json';
+const GHK = 'https://api.github.com/repos/biabranco/painel-dr-7k2/contents/kbtn.json';
+const GHD = 'https://api.github.com/repos/biabranco/painel-dr-7k2/actions/workflows/kommo.yml/dispatches';
+const KFR = 'painel-dr-0707';
 let kUlt = null, kRodando = false;
 const kMsg = (t) => { document.getElementById('kmsg').textContent = t || ''; };
+const b64e = (u) => btoa(String.fromCharCode(...new Uint8Array(u)));
+const b64d = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+async function kCh(salt) { const m = await crypto.subtle.importKey('raw', new TextEncoder().encode(KFR), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256'}, m, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']); }
+async function kTok() { try { const j = await (await fetch('kbtn.json?x=' + Date.now(), {cache: 'no-store'})).json(); const k = await kCh(b64d(j.salt)); return new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64d(j.iv)}, k, b64d(j.ct))); } catch (e) { return null; } }
 async function kUltima() { try { const c = await (await fetch('atualizado.json?x=' + Date.now(), {cache: 'no-store'})).json(); const d = new Date(c.em); return isNaN(d) ? null : d; } catch (e) { return null; } }
-function kChave() {
-  const s = document.getElementById('kmsg'); s.replaceChildren();
-  const x = document.createElement('input'); x.type = 'password'; x.placeholder = 'Chave de edição'; x.className = 'ck'; x.autocomplete = 'off';
-  const ok = el('button', 'cb on', 'Guardar e atualizar'); ok.type = 'button'; ok.onclick = () => { if (x.value.trim()) { localStorage.setItem('gh_chk', x.value.trim()); kPedir(false); } };
-  s.append(' Cole a chave de edição (a mesma do checklist), só na primeira vez neste aparelho: ', x, ok);
+async function kEspera() {
+  const antes = kUlt ? kUlt.getTime() : 0;
+  for (let i = 0; i < 30; i++) {
+    await new Promise((r) => setTimeout(r, 10000));
+    const d = await kUltima();
+    if (d && d.getTime() > antes) { kMsg('Atualizado. Recarregando…'); setTimeout(() => location.reload(), 1500); return; }
+  }
+  kMsg('O GitHub ainda está processando. Recarregue a página em alguns minutos.');
 }
 async function kPedir(auto) {
   if (kRodando) return;
-  const tk = localStorage.getItem('gh_chk');
-  if (!tk) { if (!auto) kChave(); return; }
   kRodando = true;
-  const H = {Authorization: 'Bearer ' + tk, Accept: 'application/vnd.github+json'};
-  kMsg('Atualizando com o Kommo… leva uns 2 minutos.');
   try {
-    const g = await fetch(GHP + '?ref=main&x=' + Date.now(), {headers: H, cache: 'no-store'});
-    if (g.status === 401) { localStorage.removeItem('gh_chk'); kRodando = false; kMsg('A chave não funcionou.'); return; }
-    const sha = g.ok ? (await g.json()).sha : undefined;
-    const b64 = btoa(JSON.stringify({pedido: new Date().toISOString()}) + '\n');
-    const p = await fetch(GHP, {method: 'PUT', headers: H, body: JSON.stringify({message: 'Pedido de atualização do Kommo pelo site', content: b64, sha, branch: 'main'})});
-    if (!p.ok) throw new Error('erro ' + p.status);
-    const antes = kUlt ? kUlt.getTime() : 0;
-    for (let i = 0; i < 30; i++) {
-      await new Promise((r) => setTimeout(r, 10000));
-      const d = await kUltima();
-      if (d && d.getTime() > antes) { kMsg('Atualizado. Recarregando…'); setTimeout(() => location.reload(), 1500); return; }
+    const bt = await kTok();
+    if (bt) {
+      kMsg('Atualizando com o Kommo… leva uns 2 minutos.');
+      const r = await fetch(GHD, {method: 'POST', headers: {Authorization: 'Bearer ' + bt, Accept: 'application/vnd.github+json'}, body: JSON.stringify({ref: 'main'})});
+      if (r.ok) { await kEspera(); kRodando = false; return; }
     }
-    kMsg('O GitHub ainda está processando. Recarregue a página em alguns minutos.');
+    const tk = localStorage.getItem('gh_chk');
+    if (!tk) { kMsg(auto ? '' : 'Não deu para atualizar agora. Avise a Bianca.'); kRodando = false; return; }
+    const H = {Authorization: 'Bearer ' + tk, Accept: 'application/vnd.github+json'};
+    kMsg('Atualizando com o Kommo… leva uns 2 minutos.');
+    const g = await fetch(GHP + '?ref=main&x=' + Date.now(), {headers: H, cache: 'no-store'});
+    const sha = g.ok ? (await g.json()).sha : undefined;
+    const p = await fetch(GHP, {method: 'PUT', headers: H, body: JSON.stringify({message: 'Pedido de atualização do Kommo pelo site', content: btoa(JSON.stringify({pedido: new Date().toISOString()}) + '\n'), sha, branch: 'main'})});
+    if (!p.ok) throw new Error('erro ' + p.status);
+    await kEspera();
   } catch (e) { kMsg('Não deu para atualizar agora (' + e.message + ').'); }
   kRodando = false;
 }
+function kConfig() {
+  const s = document.getElementById('kmsg'); s.replaceChildren();
+  const x = document.createElement('input'); x.type = 'password'; x.placeholder = 'Chave só do botão (github_pat_…)'; x.className = 'ck'; x.autocomplete = 'off';
+  const y = document.createElement('input'); y.type = 'password'; y.placeholder = 'Chave de edição do checklist'; y.className = 'ck'; y.autocomplete = 'off';
+  const ok = el('button', 'cb on', 'Salvar botão sem senha'); ok.type = 'button';
+  ok.onclick = async () => {
+    const tk = x.value.trim(), ed = y.value.trim() || localStorage.getItem('gh_chk');
+    if (!tk || !ed) { kMsg('Preencha as chaves.'); return; }
+    try {
+      const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+      const ct = await crypto.subtle.encrypt({name: 'AES-GCM', iv}, await kCh(salt), new TextEncoder().encode(tk));
+      const H = {Authorization: 'Bearer ' + ed, Accept: 'application/vnd.github+json'};
+      const g = await fetch(GHK + '?ref=main&x=' + Date.now(), {headers: H, cache: 'no-store'});
+      const sha = g.ok ? (await g.json()).sha : undefined;
+      const body = JSON.stringify({salt: b64e(salt), iv: b64e(iv), ct: b64e(ct)}) + '\n';
+      const p = await fetch(GHK, {method: 'PUT', headers: H, body: JSON.stringify({message: 'Botão Kommo sem senha', content: btoa(body), sha, branch: 'main'})});
+      if (!p.ok) throw new Error('erro ' + p.status);
+      if (y.value.trim()) localStorage.setItem('gh_chk', y.value.trim());
+      history.replaceState(null, '', location.pathname); kMsg('Pronto: o botão agora funciona sem senha, para todo mundo.');
+    } catch (e) { kMsg('Não salvou (' + e.message + ').'); }
+  };
+  s.append(' Configurar botão sem senha: ', x, localStorage.getItem('gh_chk') ? '' : y, ok);
+}
 document.getElementById('kup').onclick = () => kPedir(false);
 async function kVer() { kUlt = await kUltima(); if (!kUlt || Date.now() - kUlt.getTime() > 30 * 60 * 1000) kPedir(true); }
-kVer(); setInterval(kVer, 5 * 60 * 1000);
+if (location.hash === '#config-kommo') kConfig(); else { kVer(); setInterval(kVer, 5 * 60 * 1000); }
 
 function social() {
   const S = D.social; if (!S) return;
